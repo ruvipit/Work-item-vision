@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jiraData>
+  <people>
+    <person id="p1" email="sarah.chen@company.com" name="Sarah Chen" avatar="SC"/>
+    <person id="p2" email="mike.johnson@company.com" name="Mike Johnson" avatar="MJ"/>
+    <person id="p3" email="emily.davis@company.com" name="Emily Davis" avatar="ED"/>
+    <person id="p4" email="alex.kumar@company.com" name="Alex Kumar" avatar="AK"/>
+    <person id="p5" email="lisa.martinez@company.com" name="Lisa Martinez" avatar="LM"/>
+    <person id="p6" email="john.smith@company.com" name="John Smith" avatar="JS"/>
+    <person id="p7" email="amy.wang@company.com" name="Amy Wang" avatar="AW"/>
+    <person id="p8" email="david.brown@company.com" name="David Brown" avatar="DB"/>
+    <person id="p9" email="rachel.green@company.com" name="Rachel Green" avatar="RG"/>
+    <person id="p10" email="tom.anderson@company.com" name="Tom Anderson" avatar="TA"/>
+    <person id="p11" email="julia.wilson@company.com" name="Julia Wilson" avatar="JW"/>
+    <person id="p12" email="carlos.rodriguez@company.com" name="Carlos Rodriguez" avatar="CR"/>
+  </people>
+
+  <spaces>
+    <!-- Marketing Team Space -->
+    <space id="marketing" key="MKT" name="Marketing" category="business">
+      <description>Marketing campaigns, content creation, and brand management</description>
+      <leadId>p3</leadId>
+      
+      <workItems>
+        <!-- Marketing Epic -->
+        <workItem id="mkt1" key="MKT-1" type="epic">
+          <title>Q4 Holiday Campaign</title>
+          <description>Comprehensive holiday marketing campaign across all channels</description>
+          <status>in-progress</status>
+          <priority>highest</priority>
+          <reporter>p3</reporter>
+          <assignee>p3</assignee>
+          <labels>
+            <label>campaign</label>
+            <label>q4-2024</label>
+            <label>high-visibility</label>
+          </labels>
+          <createdAt>today-60d</createdAt>
+          <updatedAt>today-2d</updatedAt>
+          <dueDate>today+20d</dueDate>
+        </workItem>
+
+        <workItem id="mkt2" key="MKT-2" type="story">
+          <title>Create holiday social media content calendar</title>
+          <description>Develop comprehensive content calendar for Instagram, Twitter, LinkedIn, and TikTok</description>
+          <status>done</status>
+          <priority>high</priority>
+          <reporter>p3</reporter>
+          <assignee>p7</assignee>
+          <epicKey>MKT-1</epicKey>
+          <labels>
+            <label>social-media</label>
+            <label>content</label>
+          </labels>
+          <createdAt>today-45d</createdAt>
+          <updatedAt>today-30d</updatedAt>
+        </workItem>
+
+        <workItem id="mkt3" key="MKT-3" type="task">
+          <title>Design Black Friday email templates</title>
+          <description>Create responsive email templates for Black Friday promotions</description>
+          <status>in-progress</status>
+          <priority>high</priority>
+          <reporter>p7</reporter>
+          <assignee>p9</assignee>
+          <parentKey>MKT-2</parentKey>
+          <labels>
+            <label>email</label>
+            <label>design</label>
+            <label>black-friday</label>
+          </labels>
+          <createdAt>today-14d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+3d</dueDate>
+        </workItem>
+
+        <workItem id="mkt4" key="MKT-4" type="task">
+          <title>Write blog post: "Top 10 Gift Ideas for 2024"</title>
+          <description>Research and write engaging blog content for holiday gift guide</description>
+          <status>todo</status>
+          <priority>medium</priority>
+          <reporter>p3</reporter>
+          <assignee>p11</assignee>
+          <labels>
+            <label>blog</label>
+            <label>content</label>
+            <label>seo</label>
+          </labels>
+          <createdAt>today-5d</createdAt>
+          <updatedAt>today-5d</updatedAt>
+          <dueDate>today+10d</dueDate>
+        </workItem>
+
+        <workItem id="mkt5" key="MKT-5" type="bug">
+          <title>Fix broken tracking pixels on landing pages</title>
+          <description>Google Analytics tracking not working on campaign landing pages</description>
+          <status>blocked</status>
+          <priority>highest</priority>
+          <reporter>p7</reporter>
+          <assignee>p9</assignee>
+          <labels>
+            <label>analytics</label>
+            <label>urgent</label>
+            <label>tracking</label>
+          </labels>
+          <createdAt>today-20d</createdAt>
+          <updatedAt>today-15d</updatedAt>
+        </workItem>
+
+        <workItem id="mkt6" key="MKT-6" type="story">
+          <title>Launch influencer partnership program</title>
+          <description>Identify and onboard 20 micro-influencers for holiday campaign</description>
+          <status>in-progress</status>
+          <priority>high</priority>
+          <reporter>p3</reporter>
+          <assignee>p7</assignee>
+          <labels>
+            <label>influencer</label>
+            <label>partnership</label>
+            <label>social</label>
+          </labels>
+          <createdAt>today-30d</createdAt>
+          <updatedAt>today-3d</updatedAt>
+          <dueDate>today+7d</dueDate>
+        </workItem>
+
+        <workItem id="mkt7" key="MKT-7" type="task">
+          <title>Update website hero banner for Cyber Monday</title>
+          <description>Design and implement new hero banner with countdown timer</description>
+          <status>todo</status>
+          <priority>high</priority>
+          <reporter>p9</reporter>
+          <assignee>p9</assignee>
+          <labels>
+            <label>website</label>
+            <label>design</label>
+            <label>cyber-monday</label>
+          </labels>
+          <createdAt>today-2d</createdAt>
+          <updatedAt>today-2d</updatedAt>
+          <dueDate>today+12d</dueDate>
+        </workItem>
+
+        <workItem id="mkt8" key="MKT-8" type="task">
+          <title>Create TikTok product showcase videos</title>
+          <description>Film and edit 5 product showcase videos for TikTok</description>
+          <status>in-progress</status>
+          <priority>medium</priority>
+          <reporter>p7</reporter>
+          <assignee>p11</assignee>
+          <labels>
+            <label>video</label>
+            <label>tiktok</label>
+            <label>content</label>
+          </labels>
+          <createdAt>today-10d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+5d</dueDate>
+        </workItem>
+
+        <workItem id="mkt9" key="MKT-9" type="story">
+          <title>A/B test email subject lines</title>
+          <description>Test 10 different subject line variations for holiday emails</description>
+          <status>todo</status>
+          <priority>medium</priority>
+          <reporter>p3</reporter>
+          <assignee>p7</assignee>
+          <labels>
+            <label>testing</label>
+            <label>email</label>
+            <label>optimization</label>
+          </labels>
+          <createdAt>today</createdAt>
+          <updatedAt>today</updatedAt>
+          <dueDate>today+8d</dueDate>
+        </workItem>
+
+        <workItem id="mkt10" key="MKT-10" type="task">
+          <title>Schedule Instagram posts for next week</title>
+          <description>Use Hootsuite to schedule all approved Instagram content</description>
+          <status>done</status>
+          <priority>low</priority>
+          <reporter>p11</reporter>
+          <assignee>p11</assignee>
+          <labels>
+            <label>instagram</label>
+            <label>social-media</label>
+            <label>scheduling</label>
+          </labels>
+          <createdAt>today-70d</createdAt>
+          <updatedAt>today-65d</updatedAt>
+        </workItem>
+
+        <workItem id="mkt11" key="MKT-11" type="task">
+          <title>Review and approve press release</title>
+          <description>Final review of Q4 product launch press release</description>
+          <status>review</status>
+          <priority>high</priority>
+          <reporter>p3</reporter>
+          <assignee>p3</assignee>
+          <labels>
+            <label>pr</label>
+            <label>review</label>
+            <label>launch</label>
+          </labels>
+          <createdAt>today-7d</createdAt>
+          <updatedAt>today</updatedAt>
+          <dueDate>today+2d</dueDate>
+        </workItem>
+
+        <workItem id="mkt12" key="MKT-12" type="task">
+          <title>Update Google Ads campaigns</title>
+          <description>Refresh ad copy and keywords for holiday shopping terms</description>
+          <status>todo</status>
+          <priority>high</priority>
+          <reporter>p7</reporter>
+          <assignee>p9</assignee>
+          <labels>
+            <label>ppc</label>
+            <label>google-ads</label>
+            <label>sem</label>
+          </labels>
+          <createdAt>today-1d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+4d</dueDate>
+        </workItem>
+      </workItems>
+    </space>
+
+    <!-- Facilities Team Space -->
+    <space id="facilities" key="FAC" name="Facilities" category="operations">
+      <description>Office maintenance, equipment management, and workspace planning</description>
+      <leadId>p6</leadId>
+      
+      <workItems>
+        <workItem id="fac1" key="FAC-1" type="task">
+          <title>Replace air filters in HVAC system</title>
+          <description>Quarterly maintenance: Replace all air filters in building HVAC units</description>
+          <status>todo</status>
+          <priority>medium</priority>
+          <reporter>p6</reporter>
+          <assignee>p10</assignee>
+          <labels>
+            <label>maintenance</label>
+            <label>hvac</label>
+            <label>quarterly</label>
+          </labels>
+          <createdAt>today-3d</createdAt>
+          <updatedAt>today-3d</updatedAt>
+          <dueDate>today+14d</dueDate>
+        </workItem>
+
+        <workItem id="fac2" key="FAC-2" type="task">
+          <title>Fix conference room B projector</title>
+          <description>Projector not displaying properly, needs troubleshooting or replacement</description>
+          <status>in-progress</status>
+          <priority>high</priority>
+          <reporter>p8</reporter>
+          <assignee>p6</assignee>
+          <labels>
+            <label>equipment</label>
+            <label>conference-room</label>
+            <label>urgent</label>
+          </labels>
+          <createdAt>today-5d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+2d</dueDate>
+        </workItem>
+
+        <workItem id="fac3" key="FAC-3" type="task">
+          <title>Order office supplies for Q4</title>
+          <description>Replenish printer paper, pens, sticky notes, and other office supplies</description>
+          <status>done</status>
+          <priority>low</priority>
+          <reporter>p6</reporter>
+          <assignee>p10</assignee>
+          <labels>
+            <label>supplies</label>
+            <label>procurement</label>
+          </labels>
+          <createdAt>today-30d</createdAt>
+          <updatedAt>today-25d</updatedAt>
+        </workItem>
+
+        <workItem id="fac4" key="FAC-4" type="bug">
+          <title>Repair water leak in 2nd floor kitchen</title>
+          <description>Small leak under sink needs immediate attention</description>
+          <status>done</status>
+          <priority>highest</priority>
+          <reporter>p12</reporter>
+          <assignee>p6</assignee>
+          <labels>
+            <label>plumbing</label>
+            <label>urgent</label>
+            <label>safety</label>
+          </labels>
+          <createdAt>today-40d</createdAt>
+          <updatedAt>today-38d</updatedAt>
+        </workItem>
+
+        <workItem id="fac5" key="FAC-5" type="task">
+          <title>Schedule annual fire safety inspection</title>
+          <description>Coordinate with fire department for annual safety inspection</description>
+          <status>todo</status>
+          <priority>high</priority>
+          <reporter>p6</reporter>
+          <assignee>p6</assignee>
+          <labels>
+            <label>safety</label>
+            <label>compliance</label>
+            <label>annual</label>
+          </labels>
+          <createdAt>today</createdAt>
+          <updatedAt>today</updatedAt>
+          <dueDate>today+30d</dueDate>
+        </workItem>
+
+        <workItem id="fac6" key="FAC-6" type="task">
+          <title>Deep clean all carpets - 3rd floor</title>
+          <description>Professional carpet cleaning service for third floor</description>
+          <status>todo</status>
+          <priority>low</priority>
+          <reporter>p6</reporter>
+          <assignee>p10</assignee>
+          <labels>
+            <label>cleaning</label>
+            <label>maintenance</label>
+          </labels>
+          <createdAt>today-10d</createdAt>
+          <updatedAt>today-10d</updatedAt>
+          <dueDate>today+21d</dueDate>
+        </workItem>
+      </workItems>
+    </space>
+
+    <!-- Online Ordering Team Space -->
+    <space id="online-ordering" key="ORD" name="Online Ordering" category="software">
+      <description>E-commerce platform development and maintenance</description>
+      <leadId>p1</leadId>
+      
+      <sprints>
+        <sprint id="ord-sprint-1" name="Sprint 47" state="closed">
+          <startDate>today-28d</startDate>
+          <endDate>today-14d</endDate>
+          <goal>Complete payment gateway integration</goal>
+        </sprint>
+        <sprint id="ord-sprint-2" name="Sprint 48" state="active">
+          <startDate>today-14d</startDate>
+          <endDate>today+0d</endDate>
+          <goal>Launch mobile app beta and fix critical bugs</goal>
+        </sprint>
+        <sprint id="ord-sprint-3" name="Sprint 49" state="future">
+          <startDate>today+1d</startDate>
+          <endDate>today+14d</endDate>
+          <goal>Implement recommendation engine</goal>
+        </sprint>
+      </sprints>
+
+      <components>
+        <component>Frontend Web</component>
+        <component>Mobile App</component>
+        <component>Payment Gateway</component>
+        <component>Order Management</component>
+        <component>Inventory System</component>
+        <component>User Authentication</component>
+        <component>Search &amp; Filters</component>
+        <component>Shopping Cart</component>
+        <component>Recommendation Engine</component>
+        <component>Analytics Dashboard</component>
+      </components>
+
+      <versions>
+        <version id="ord-v1" name="3.2.0" released="true" releaseDate="today-45d"/>
+        <version id="ord-v2" name="3.3.0" released="true" releaseDate="today-20d"/>
+        <version id="ord-v3" name="3.4.0" released="false" releaseDate="today+7d"/>
+        <version id="ord-v4" name="4.0.0" released="false" releaseDate="today+30d"/>
+      </versions>
+
+      <workItems>
+        <!-- Epic -->
+        <workItem id="ord1" key="ORD-1" type="epic">
+          <title>Mobile App Launch</title>
+          <description>Native iOS and Android apps for online ordering platform</description>
+          <status>in-progress</status>
+          <priority>highest</priority>
+          <reporter>p1</reporter>
+          <assignee>p2</assignee>
+          <labels>
+            <label>mobile</label>
+            <label>milestone</label>
+            <label>q4-objective</label>
+          </labels>
+          <createdAt>today-90d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+14d</dueDate>
+          <components>
+            <component>Mobile App</component>
+          </components>
+        </workItem>
+
+        <!-- Stories -->
+        <workItem id="ord2" key="ORD-2" type="story">
+          <title>Implement push notifications for order updates</title>
+          <description>As a customer, I want to receive push notifications about my order status</description>
+          <status>in-progress</status>
+          <priority>high</priority>
+          <reporter>p2</reporter>
+          <assignee>p4</assignee>
+          <epicKey>ORD-1</epicKey>
+          <sprint>ord-sprint-2</sprint>
+          <storyPoints>5</storyPoints>
+          <labels>
+            <label>mobile</label>
+            <label>notifications</label>
+            <label>backend</label>
+          </labels>
+          <createdAt>today-21d</createdAt>
+          <updatedAt>today-2d</updatedAt>
+          <dueDate>today+3d</dueDate>
+          <components>
+            <component>Mobile App</component>
+            <component>Order Management</component>
+          </components>
+          <fixVersions>
+            <version>3.4.0</version>
+          </fixVersions>
+          <timeTracking>
+            <originalEstimate>3d</originalEstimate>
+            <remainingEstimate>1d</remainingEstimate>
+            <timeSpent>2d</timeSpent>
+          </timeTracking>
+        </workItem>
+
+        <workItem id="ord3" key="ORD-3" type="bug">
+          <title>Cart items disappearing on session timeout</title>
+          <description>Users report cart contents are lost when session expires after 30 minutes</description>
+          <status>done</status>
+          <priority>highest</priority>
+          <reporter>p8</reporter>
+          <assignee>p1</assignee>
+          <sprint>ord-sprint-1</sprint>
+          <labels>
+            <label>cart</label>
+            <label>critical</label>
+            <label>customer-reported</label>
+          </labels>
+          <createdAt>today-35d</createdAt>
+          <updatedAt>today-28d</updatedAt>
+          <components>
+            <component>Shopping Cart</component>
+            <component>User Authentication</component>
+          </components>
+          <fixVersions>
+            <version>3.3.0</version>
+          </fixVersions>
+        </workItem>
+
+        <workItem id="ord4" key="ORD-4" type="task">
+          <title>Optimize database queries for product search</title>
+          <description>Search queries taking > 2 seconds for large result sets</description>
+          <status>todo</status>
+          <priority>high</priority>
+          <reporter>p1</reporter>
+          <assignee>p5</assignee>
+          <sprint>ord-sprint-3</sprint>
+          <labels>
+            <label>performance</label>
+            <label>database</label>
+            <label>search</label>
+          </labels>
+          <createdAt>today-7d</createdAt>
+          <updatedAt>today-7d</updatedAt>
+          <dueDate>today+10d</dueDate>
+          <components>
+            <component>Search &amp; Filters</component>
+          </components>
+          <timeTracking>
+            <originalEstimate>2d</originalEstimate>
+            <remainingEstimate>2d</remainingEstimate>
+          </timeTracking>
+        </workItem>
+
+        <workItem id="ord5" key="ORD-5" type="story">
+          <title>Add multi-factor authentication</title>
+          <description>As a user, I want to secure my account with 2FA using SMS or authenticator app</description>
+          <status>review</status>
+          <priority>high</priority>
+          <reporter>p1</reporter>
+          <assignee>p8</assignee>
+          <sprint>ord-sprint-2</sprint>
+          <storyPoints>8</storyPoints>
+          <labels>
+            <label>security</label>
+            <label>authentication</label>
+            <label>compliance</label>
+          </labels>
+          <createdAt>today-14d</createdAt>
+          <updatedAt>today</updatedAt>
+          <dueDate>today+1d</dueDate>
+          <components>
+            <component>User Authentication</component>
+          </components>
+          <fixVersions>
+            <version>3.4.0</version>
+          </fixVersions>
+          <timeTracking>
+            <originalEstimate>5d</originalEstimate>
+            <remainingEstimate>0.5d</remainingEstimate>
+            <timeSpent>4.5d</timeSpent>
+          </timeTracking>
+        </workItem>
+
+        <workItem id="ord6" key="ORD-6" type="bug">
+          <title>Payment gateway timeout on high load</title>
+          <description>Stripe integration timing out during peak hours (>1000 concurrent transactions)</description>
+          <status>blocked</status>
+          <priority>highest</priority>
+          <reporter>p2</reporter>
+          <assignee>p1</assignee>
+          <sprint>ord-sprint-2</sprint>
+          <labels>
+            <label>payment</label>
+            <label>critical</label>
+            <label>performance</label>
+            <label>blocked-by-vendor</label>
+          </labels>
+          <createdAt>today-10d</createdAt>
+          <updatedAt>today-3d</updatedAt>
+          <components>
+            <component>Payment Gateway</component>
+          </components>
+        </workItem>
+
+        <workItem id="ord7" key="ORD-7" type="task">
+          <title>Update API documentation for v3.4.0</title>
+          <description>Document new endpoints and update existing API docs in Swagger</description>
+          <status>todo</status>
+          <priority>medium</priority>
+          <reporter>p4</reporter>
+          <assignee>p12</assignee>
+          <sprint>ord-sprint-2</sprint>
+          <labels>
+            <label>documentation</label>
+            <label>api</label>
+          </labels>
+          <createdAt>today-2d</createdAt>
+          <updatedAt>today-2d</updatedAt>
+          <dueDate>today+2d</dueDate>
+          <fixVersions>
+            <version>3.4.0</version>
+          </fixVersions>
+          <timeTracking>
+            <originalEstimate>1d</originalEstimate>
+            <remainingEstimate>1d</remainingEstimate>
+          </timeTracking>
+        </workItem>
+
+        <workItem id="ord8" key="ORD-8" type="story">
+          <title>Implement product recommendation engine</title>
+          <description>As a customer, I want to see personalized product recommendations based on my browsing history</description>
+          <status>todo</status>
+          <priority>medium</priority>
+          <reporter>p1</reporter>
+          <assignee>p4</assignee>
+          <sprint>ord-sprint-3</sprint>
+          <storyPoints>13</storyPoints>
+          <labels>
+            <label>ml</label>
+            <label>recommendation</label>
+            <label>feature</label>
+          </labels>
+          <createdAt>today</createdAt>
+          <updatedAt>today</updatedAt>
+          <dueDate>today+14d</dueDate>
+          <components>
+            <component>Recommendation Engine</component>
+          </components>
+          <fixVersions>
+            <version>4.0.0</version>
+          </fixVersions>
+        </workItem>
+
+        <workItem id="ord9" key="ORD-9" type="bug">
+          <title>iOS app crashes on iPhone 12 when uploading photos</title>
+          <description>Crash report shows memory leak in image upload component</description>
+          <status>in-progress</status>
+          <priority>high</priority>
+          <reporter>p11</reporter>
+          <assignee>p2</assignee>
+          <sprint>ord-sprint-2</sprint>
+          <labels>
+            <label>ios</label>
+            <label>crash</label>
+            <label>mobile</label>
+          </labels>
+          <createdAt>today-5d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+1d</dueDate>
+          <components>
+            <component>Mobile App</component>
+          </components>
+          <fixVersions>
+            <version>3.4.0</version>
+          </fixVersions>
+        </workItem>
+
+        <workItem id="ord10" key="ORD-10" type="task">
+          <title>Set up monitoring alerts for API response times</title>
+          <description>Configure DataDog alerts when API response time > 500ms</description>
+          <status>done</status>
+          <priority>medium</priority>
+          <reporter>p1</reporter>
+          <assignee>p5</assignee>
+          <sprint>ord-sprint-1</sprint>
+          <labels>
+            <label>monitoring</label>
+            <label>devops</label>
+            <label>api</label>
+          </labels>
+          <createdAt>today-45d</createdAt>
+          <updatedAt>today-40d</updatedAt>
+          <components>
+            <component>Analytics Dashboard</component>
+          </components>
+        </workItem>
+
+        <workItem id="ord11" key="ORD-11" type="story">
+          <title>Add real-time inventory updates</title>
+          <description>As a customer, I want to see real-time stock availability to avoid ordering out-of-stock items</description>
+          <status>done</status>
+          <priority>high</priority>
+          <reporter>p2</reporter>
+          <assignee>p8</assignee>
+          <sprint>ord-sprint-1</sprint>
+          <storyPoints>8</storyPoints>
+          <labels>
+            <label>inventory</label>
+            <label>real-time</label>
+            <label>backend</label>
+          </labels>
+          <createdAt>today-50d</createdAt>
+          <updatedAt>today-30d</updatedAt>
+          <components>
+            <component>Inventory System</component>
+            <component>Frontend Web</component>
+          </components>
+          <fixVersions>
+            <version>3.3.0</version>
+          </fixVersions>
+        </workItem>
+
+        <workItem id="ord12" key="ORD-12" type="task">
+          <title>Load test checkout flow for Black Friday</title>
+          <description>Simulate 10,000 concurrent users going through checkout process</description>
+          <status>todo</status>
+          <priority>highest</priority>
+          <reporter>p1</reporter>
+          <assignee>p5</assignee>
+          <sprint>ord-sprint-3</sprint>
+          <labels>
+            <label>testing</label>
+            <label>performance</label>
+            <label>black-friday</label>
+          </labels>
+          <createdAt>today-1d</createdAt>
+          <updatedAt>today-1d</updatedAt>
+          <dueDate>today+7d</dueDate>
+          <components>
+            <component>Shopping Cart</component>
+            <component>Payment Gateway</component>
+            <component>Order Management</component>
+          </components>
+          <timeTracking>
+            <originalEstimate>3d</originalEstimate>
+            <remainingEstimate>3d</remainingEstimate>
+          </timeTracking>
+        </workItem>
+
+        <workItem id="ord13" key="ORD-13" type="task">
+          <title>Implement Redis caching for product catalog</title>
+          <description>Add caching layer to reduce database load for frequently accessed products</description>
+          <status>in-progress</status>
+          <priority>high</priority>
+          <reporter>p1</reporter>
+          <assignee>p1</assignee>
+          <sprint>ord-sprint-2</sprint>
+          <labels>
+            <label>caching</label>
+            <label>performance</label>
+            <label>infrastructure</label>
+          </labels>
+          <createdAt>today-8d</createdAt>
+          <updatedAt>today</updatedAt>
+          <dueDate>today+2d</dueDate>
+          <components>
+            <component>Frontend Web</component>
+            <component>Inventory System</component>
+          </components>
+          <timeTracking>
+            <originalEstimate>2d</originalEstimate>
+            <remainingEstimate>0.5d</remainingEstimate>
+            <timeSpent>1.5d</timeSpent>
+          </timeTracking>
+        </workItem>
+
+        <workItem id="ord14" key="ORD-14" type="bug">
+          <title>Duplicate order created when user double-clicks submit</title>
+          <description>Missing debounce on order submission causing duplicate orders</description>
+          <status>review</status>
+          <priority>high</priority>
+          <reporter>p6</reporter>
+          <assignee>p4</assignee>
+          <sprint>ord-sprint-2</sprint>
+          <labels>
+            <label>bug</label>
+            <label>ux</label>
+            <label>order</label>
+          </labels>
+          <createdAt>today-12d</createdAt>
+          <updatedAt>today</updatedAt>
+          <components>
+            <component>Order Management</component>
+            <component>Frontend Web</component>
+          </components>
+          <fixVersions>
+            <version>3.4.0</version>
+          </fixVersions>
+        </workItem>
+
+        <workItem id="ord15" key="ORD-15" type="story">
+          <title>Add wishlist functionality</title>
+          <description>As a customer, I want to save products to a wishlist for future purchase</description>
+          <status>todo</status>
+          <priority>low</priority>
+          <reporter>p2</reporter>
+          <assignee>p12</assignee>
+          <sprint>ord-sprint-3</sprint>
+          <storyPoints>5</storyPoints>
+          <labels>
+            <label>feature</label>
+            <label>wishlist</label>
+            <label>ux</label>
+          </labels>
+          <createdAt>today-3d</createdAt>
+          <updatedAt>today-3d</updatedAt>
+          <dueDate>today+14d</dueDate>
+          <components>
+            <component>Frontend Web</component>
+            <component>Mobile App</component>
+          </components>
+          <fixVersions>
+            <version>4.0.0</version>
+          </fixVersions>
+        </workItem>
+      </workItems>
+    </space>
+
+  </spaces>
+</jiraData>

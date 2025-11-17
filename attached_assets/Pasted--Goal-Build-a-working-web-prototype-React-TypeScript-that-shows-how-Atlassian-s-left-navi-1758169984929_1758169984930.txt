@@ -1,0 +1,123 @@
+--- Goal ---
+Build a working web prototype (React + TypeScript) that shows how Atlassian’s left navigation could adopt Arc-style “glance + quick actions” on Pinned items (Jira issues and Confluence pages), inspired by Atlassian Smart Links’ rich interactions and Arc’s integrations UX.
+
+--- Design system ---
+Use the Atlassian Design System for layout, typography, spacing, icons, and interaction patterns. The left nav must visually match Jira/Confluence’s new navigation (sidebar-first, personal customization, starred section, etc.).
+
+--- Context ---
+Use the content of each of the pages from the Categorized Links section below as context for how Arc Integrations and Atlassian Smart Links Look and function. 
+
+Research how each Arc Integration works and best practices for their use from The Browser Company and other sources on the web. Use that information as further context.
+
+Here is a brief on how pinning might work for Atlassian. Use this and the attached gif as context
+
+Users can pin key items to the top of the app sidebar
+
+AI-powered suggestions help users keep this section relevant:
+
+AI Recommend items to pin based on usage
+
+AI Suggest clean-up actions for rarely used pins
+
+The AI powered clean-up suggestions are also available anytime in the “Pinned” action menu
+
+Pinned vs. Starred: What's the Difference?
+
+Starring items helps identify items as favourites across the system - not just in the navigation. Starring makes it easy to find favourite work objects/containers in various contexts, like a directory page or in the sidebar.
+
+Pinning items offers a more flexible, moment-in-time prioritisation. You can pin anything – projects, dashboards, spaces, smart links. They’ll appear at the top of the sidebar for quick access, giving you temporary, focused control over what’s most important right now.
+
+--- What to Build ---
+
+Left Sidebar (Atlassian-style)
+
+Sections (top → bottom):
+
+Pinned (new concept in this prototype; distinct from Starred).
+
+For you, Recent, Starred, Apps (stub content ok).
+
+Behaviors:
+
+Sidebar is resizable/collapsible; remember state.
+
+Starred section supports drag-to-reorder (client-only) as recently shipped in Jira.
+
+Pinned section supports:
+
+Add/remove pins (from item overflow menu or via drag from Recent/Starred).
+
+Drag reorder.
+
+AI suggestions submenu: “Pin these?”, “Clean up rarely used” (simulate).
+
+Show “last used” metadata and a one-click “clean up” action that unpins items with low usage (simulated).
+
+Tooltips differentiate Pinned (short-term focus) vs Starred (system-wide favorites). (Copy text from “Pinned vs. Starred” in user brief.)
+
+Pin Types & Data (mock)
+Support two pin types with realistic fields:
+
+Jira Issue (key, summary, status, assignee, priority, updated, link).
+
+Confluence Page (title, owner, last updated, excerpt, link).
+
+Provide a small in-memory store (seeded JSON) + simple “activity” timestamps so “AI suggestions” can decide what’s stale.
+
+“Glance + Quick Actions” Panels (hover or focus)
+When the user hovers a pinned item (or focuses via keyboard), open a compact panel to the right of the sidebar (like Arc’s hover cards / mini players / PiP behaviors).
+Map behaviors to each content type:
+
+Jira Issue pin — Glance panel:
+
+Show key details + status chip, assignee avatar, priority.
+
+Inline edits for summary, status, assignee (update local store immediately).
+
+Actions row: Open in Jira, Copy link, Add comment (modal), Change priority.
+
+“List view” mode toggle that shows multiple related issues and allows inline edits—mirror Smart Links list view affordances (summary/status/assignee editable).
+
+Confluence Page pin — Glance panel:
+
+Title, owner, last updated, short excerpt.
+
+Actions: Open in Confluence, Copy link, Watch/Unwatch (toggle), Create child page (simulated).
+
+“Embed/card” preview switch to mirror Smart Link view options (inline/card/embed).
+
+Shared “AI with Smart Links” flavor:
+
+Summarize button that generates a short summary (mock with deterministic text) analogous to “Summarize Smart Links with AI”.
+
+Arc-style inspirations to emulate:
+
+Hover previews / recent items (e.g., Linear, GitHub show recent PRs/issues on hover). For Jira pins, show “Related/Recent issues” list; for Confluence pins, show “Recently viewed pages.”
+
+Mini-player / PiP metaphor: for long content (Confluence), keep a compact “reading mini” visible when navigating elsewhere (purely UI; no media).
+
+Keyboard & Micro-interactions (Arc-like)
+
+Hover to open glance panel; Esc closes panel.
+
+Arrow keys move selection among pins; Enter opens full item; Space toggles glance panel.
+
+Cmd/Ctrl+P: Quick pin/unpin current selection.
+
+Soft transitions and focus rings; support mouse/keyboard parity.
+
+--- Smart Links vs Arc Integrations — What to Channel  ---
+
+Common pattern: “glance + quick actions” without hard-navigation.
+
+Arc: When a tab is Pinned/Favorited, hovering its icon can expose recent items (Linear), PR lists (GitHub), mini players (Spotify), or PiP (Google Meet).
+
+Atlassian Smart Links: Pastes turn into rich, interactive previews with view options (inline/card/embed/list), inline edits (e.g., list view lets you edit summary/status/assignee), and AI summaries.
+
+Key differences to reflect in UX copy and constraints:
+
+Arc integrations are browser-level affordances tied to a Pinned/Favorited tab icon; Atlassian Smart Links are in-app content components that render rich context and allow inline actions.
+
+Smart Links honor auth/permissions and only show what the user can access; note this conceptually in the prototype (e.g., show a “Sign in to view more” state).
+
+Smart Links can summarize with AI on hover/inline; emulate this as a deterministic, local “AI summary” (no network).

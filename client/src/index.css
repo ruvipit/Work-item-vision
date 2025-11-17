@@ -1,0 +1,61 @@
+/* Basic reset and styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Remove default tabs border */
+[role="tablist"] {
+  border-bottom: none !important;
+}
+
+#project-tabs {
+  border-bottom: none !important;
+}
+
+#project-tabs [role="tablist"] {
+  border-bottom: none !important;
+}
+
+#project-tabs > div {
+  border-bottom: none !important;
+}
+
+#project-tabs > div > div {
+  border-bottom: none !important;
+}
+
+#project-tabs * {
+  border-bottom: none !important;
+}
+
+[data-ds--tabs--tab-list] {
+  border-bottom: none !important;
+}
+
+/* Remove all Atlaskit tab borders */
+div[data-ds--tabs--tab-list],
+div[data-ds--tabs--tab-list] * {
+  border-bottom: none !important;
+}
+
+/* Ensure no borders on the tab wrapper */
+#project-tabs > div[style] {
+  border-bottom: none !important;
+}
+

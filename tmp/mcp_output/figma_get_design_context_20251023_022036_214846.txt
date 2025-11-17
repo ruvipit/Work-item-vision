@@ -1,0 +1,789 @@
+<mcp_external_output>
+
+### Content Block 1 (Text)
+const img4 = "https://www.figma.com/api/mcp/asset/2712a568-cc2e-4de2-9d65-5d586dbf75d2";
+const img27 = "https://www.figma.com/api/mcp/asset/443ff8c6-0cf4-4554-ae13-cb4038d4ccfd";
+const img = "https://www.figma.com/api/mcp/asset/eb56ccb0-42f8-4e46-abb8-49dd3e0eabc0";
+const img1 = "https://www.figma.com/api/mcp/asset/ce8ee2c3-2520-429c-b724-488db2fcaa1a";
+const img2 = "https://www.figma.com/api/mcp/asset/ac8b2f73-0b87-4f16-9691-a4375176e044";
+const img3 = "https://www.figma.com/api/mcp/asset/d7769047-1f6a-4888-9fe0-65addda9938a";
+const img5 = "https://www.figma.com/api/mcp/asset/b877bfad-3e77-4fb2-82b9-3b203bf9405a";
+const img6 = "https://www.figma.com/api/mcp/asset/904291ce-f421-4b88-8c7c-d04a64e5bfdd";
+const img7 = "https://www.figma.com/api/mcp/asset/18ee6814-c479-42a5-80be-d8f201bd398d";
+const img8 = "https://www.figma.com/api/mcp/asset/9ef62b67-c1cf-453c-b8dc-2bab6ce30f0c";
+const img9 = "https://www.figma.com/api/mcp/asset/85f81fde-407c-47ac-afc1-40e13079449f";
+const img10 = "https://www.figma.com/api/mcp/asset/51cb9557-ddad-4792-a8c4-d15d8d20a241";
+const img11 = "https://www.figma.com/api/mcp/asset/07a923e6-457c-4db7-b34b-963ce3ecf70d";
+const img12 = "https://www.figma.com/api/mcp/asset/14cf7411-9fa2-41f7-be6c-61dfd96c3952";
+const img13 = "https://www.figma.com/api/mcp/asset/91459485-83c3-4746-afd4-ccb353c298b3";
+const img14 = "https://www.figma.com/api/mcp/asset/841e3d56-1405-42bb-9cfb-285d4042efb4";
+const img15 = "https://www.figma.com/api/mcp/asset/3d951e26-d3df-42c9-a543-82d9d5a37ee1";
+const img16 = "https://www.figma.com/api/mcp/asset/25dca3fa-e6d4-4005-9faa-006c161d25e9";
+const img17 = "https://www.figma.com/api/mcp/asset/c274531b-5e89-49bd-9aa4-d657d4cc28ee";
+const img18 = "https://www.figma.com/api/mcp/asset/1fb60a25-02f1-4af9-8f71-f19ad7e1cc37";
+const img19 = "https://www.figma.com/api/mcp/asset/568ec315-21e7-4f3f-ab78-16072ad121e8";
+const img20 = "https://www.figma.com/api/mcp/asset/c91fc4a8-e0d9-4a0d-9cd9-c85fb330c9fa";
+const img21 = "https://www.figma.com/api/mcp/asset/ee824d36-19fc-496f-8557-de1fbbeb57dc";
+const img22 = "https://www.figma.com/api/mcp/asset/f96fe3c6-73cb-413a-99f7-819799a15b8f";
+const img23 = "https://www.figma.com/api/mcp/asset/bf36c2f1-d11e-451d-9684-855afead1c4f";
+const img24 = "https://www.figma.com/api/mcp/asset/4786f19d-03bf-4e0e-aa18-677e02885291";
+const img25 = "https://www.figma.com/api/mcp/asset/8cb7b718-19d5-4e9a-8d5b-59c1918d95b8";
+const img26 = "https://www.figma.com/api/mcp/asset/69b78355-cd4e-4e81-becf-22eba3f96bef";
+
+function CreateWorkItemDialogLarge() {
+  return (
+    <div className="box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] h-[738px] items-start p-[var(--space\/0,0px)] rounded-[4px] shadow-[0px_0px_1px_0px_rgba(30,31,33,0.12),0px_0px_8px_0px_rgba(30,31,33,0.16)] w-[800px]" data-name="<CreateWorkItemDialog(Large)>" data-node-id="24108:250862">
+      <div className="bg-[var(--token(\'elevation.surface\'),#ffffff)] content-stretch flex flex-[1_0_0] flex-col gap-[var(--space\/0,0px)] items-start min-h-px min-w-px relative shrink-0 w-full" data-name="<Container>" data-node-id="24106:59736">
+        <div className="box-border content-stretch flex items-center justify-between pb-[var(--space\/200,16px)] pt-[var(--space\/300,24px)] px-[var(--space\/300,24px)] relative shrink-0 w-full" data-name="<Heading>" data-node-id="24020:10781">
+          <div className="box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] h-[32px] items-start justify-center p-[var(--space\/0,0px)] relative shrink-0" data-name="<Leading>" data-node-id="24020:10770">
+            <div className="content-stretch flex font-[font-family:var(--🌮-font-family\/heading,'Atlassian_Sans:Bold',_sans-serif)] gap-[var(--space\/050,4px)] items-center leading-[var(--🌮-line-height\/heading-m,24px)] not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/heading-m,20px)] w-full" data-name="<Label>" data-node-id="24020:10769">
+              <p className="relative shrink-0" data-node-id="24020:10502">
+                Create
+              </p>
+              <p className="relative shrink-0" data-node-id="24020:10503">
+                type
+              </p>
+            </div>
+          </div>
+          <div className="box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] items-start p-[var(--space\/0,0px)] relative shrink-0" data-name="<Trailing>" data-node-id="24020:10780">
+            <div className="box-border content-stretch flex gap-[var(--space\/100,8px)] items-center pl-[var(--space\/500,40px)] pr-0 py-0 relative shrink-0 w-full" data-name="<Actions>" data-node-id="24020:10775">
+              <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="24020:10713">
+                <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24020:10713;81040:5753">
+                  <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24020:10713;81040:5753;12117:1351">
+                    <div className="absolute inset-[78.13%_12.5%_12.5%_12.5%]" data-name="Icon" data-node-id="I24020:10713;81040:5753;12117:1351;15140:517">
+                      <img alt="" className="block max-w-none size-full" src={img} />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[36px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24020:10713;81040:5754">
+                  <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24020:10713;81040:5754;5768:2">
+                    Minimize
+                  </p>
+                </div>
+              </div>
+              <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="24020:10739">
+                <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24020:10739;81040:5753">
+                  <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24020:10739;81040:5753;12117:1351">
+                    <div className="absolute inset-[6.06%]" data-name="Icon" data-node-id="I24020:10739;81040:5753;12117:1351;15140:580">
+                      <img alt="" className="block max-w-none size-full" src={img1} />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[36px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24020:10739;81040:5754">
+                  <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24020:10739;81040:5754;5768:2">
+                    Exit full screen
+                  </p>
+                </div>
+              </div>
+              <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="24020:10751">
+                <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24020:10751;81040:5753">
+                  <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24020:10751;81040:5753;12117:1351">
+                    <div className="absolute bottom-[40.63%] left-0 right-0 top-[40.63%]" data-name="Icon" data-node-id="I24020:10751;81040:5753;12117:1351;9598:74341">
+                      <img alt="" className="block max-w-none size-full" src={img2} />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="24020:10760">
+                <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24020:10760;81040:5753">
+                  <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24020:10760;81040:5753;12117:1351">
+                    <div className="absolute inset-[12.311%]" data-name="Icon" data-node-id="I24020:10760;81040:5753;12117:1351;48165:62312">
+                      <img alt="" className="block max-w-none size-full" src={img3} />
+                    </div>
+                  </div>
+                </div>
+                <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[36px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24020:10760;81040:5754">
+                  <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24020:10760;81040:5754;5768:2">
+                    Close
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="box-border content-stretch flex flex-[1_0_0] flex-col gap-[8px] items-start min-h-px min-w-px overflow-x-clip overflow-y-auto pb-0 pt-[var(--space\/025,2px)] px-[var(--space\/300,24px)] relative shrink-0 w-full" data-name="<Scrollable>" data-node-id="24106:59786">
+          <div className="content-stretch flex flex-col gap-[var(--space\/0,0px)] items-start relative shrink-0 w-full" data-name="<Form>" data-node-id="24106:59761">
+            <p className="font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-w-full not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] w-[min-content] whitespace-pre-wrap" data-node-id="24020:10905">
+              <span className="text-[#6b6e76]">Required fields are marked with an asterisk </span>
+              <span className="text-[#ae2e24]">*</span>
+            </p>
+            <div className="box-border content-stretch flex items-start max-w-[350px] pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-[350px]" data-name="<ProjectField>" data-node-id="24106:59667">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59667;24024:7069">
+                <div className="box-border content-stretch flex font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] items-start not-italic pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 text-[length:var(--🌮-font-size\/body-s,12px)] w-full" data-name="Label" data-node-id="I24106:59667;24024:7070">
+                  <div className="flex flex-col justify-center leading-[0] relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] whitespace-nowrap" data-node-id="I24106:59667;24024:7071">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Project</p>
+                  </div>
+                  <p className="leading-[var(--🌮-line-height\/body-s,16px)] relative shrink-0 text-[color:var(--token(\'color.text.danger\'),#ae2e24)]" data-node-id="I24106:59667;24024:7072">
+                    *
+                  </p>
+                </div>
+                <button className="box-border content-stretch cursor-pointer flex items-center overflow-visible p-0 relative rounded-[3px] shrink-0 w-full" data-name="<SelectWithLeadingElement>" data-node-id="I24106:59667;24024:7124">
+                  <div className="h-[40px] shrink-0 w-0" data-name=".minheight-controller (40px)" data-node-id="I24106:59667;24024:7124;24020:11418" />
+                  <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-stroke\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--space\/100,8px)] h-[40px] items-center min-h-px min-w-px pl-[var(--space\/150,12px)] pr-[var(--space\/100,8px)] py-[var(--space\/100,8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:59667;24024:7124;24020:11419">
+                    <div className="content-stretch flex items-start relative shrink-0 size-[16px]" data-name="<ContainerAvatarWrapped>" data-node-id="I24106:59667;24024:7124;24020:20777">
+                      <div className="box-border content-stretch flex flex-[1_0_0] gap-[10px] h-full items-center min-h-px min-w-px p-[var(--space\/0,0px)] relative shrink-0" data-name=".ContainerAvatar" data-node-id="I24106:59667;24024:7124;24020:20777;24024:6943">
+                        <div className="flex-[1_0_0] h-full min-h-px min-w-px relative rounded-[4px] shrink-0" data-name="project icon" data-node-id="I24106:59667;24024:7124;24020:20777;24024:6943;36:21078">
+                          <img alt="" className="absolute inset-0 max-w-none object-50%-50% object-cover pointer-events-none rounded-[4px] size-full" src={img4} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:59667;24024:7124;24020:11420">
+                      Beyond gravity
+                    </p>
+                    <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:59667;24024:7124;24020:11421">
+                      <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59667;24024:7124;24020:11421;45785:1372">
+                        <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59667;24024:7124;24020:11421;45785:1372;45680:17631">
+                          <img alt="" className="block max-w-none size-full" src={img5} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start max-w-[350px] pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-full" data-name="<WorkTypeField>" data-node-id="24106:59684">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59684;24024:7149">
+                <div className="box-border content-stretch flex font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] items-start not-italic pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 text-[length:var(--🌮-font-size\/body-s,12px)] w-full" data-name="Label" data-node-id="I24106:59684;24024:7150">
+                  <div className="flex flex-col justify-center leading-[0] relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] whitespace-nowrap" data-node-id="I24106:59684;24024:7151">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Work type</p>
+                  </div>
+                  <p className="leading-[var(--🌮-line-height\/body-s,16px)] relative shrink-0 text-[color:var(--token(\'color.text.danger\'),#ae2e24)]" data-node-id="I24106:59684;24024:7152">
+                    *
+                  </p>
+                </div>
+                <button className="box-border content-stretch cursor-pointer flex items-center overflow-visible p-0 relative rounded-[3px] shrink-0 w-full" data-name="<SelectWithLeadingElement>" data-node-id="I24106:59684;24024:7153">
+                  <div className="h-[40px] shrink-0 w-0" data-name=".minheight-controller (40px)" data-node-id="I24106:59684;24024:7153;24020:11418" />
+                  <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-stroke\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--space\/100,8px)] h-[40px] items-center min-h-px min-w-px pl-[var(--space\/150,12px)] pr-[var(--space\/100,8px)] py-[var(--space\/100,8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:59684;24024:7153;24020:11419">
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="size=medium (16px), spacing=none" data-node-id="I24106:59684;24024:7153;24020:20777">
+                      <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59684;24024:7153;24020:20777;12117:1336">
+                        <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59684;24024:7153;24020:20777;12117:1336;9670:31969;15137:17618">
+                          <img alt="" className="block max-w-none size-full" src={img6} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:59684;24024:7153;24020:11420">
+                      Task
+                    </p>
+                    <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:59684;24024:7153;24020:11421">
+                      <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59684;24024:7153;24020:11421;45785:1372">
+                        <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59684;24024:7153;24020:11421;45785:1372;45680:17631">
+                          <img alt="" className="block max-w-none size-full" src={img5} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                <button className="box-border content-stretch cursor-pointer flex gap-[var(--link\/text-style\/gap,4.199999809265137px)] items-center overflow-visible pb-0 pt-[var(--space\/050,4px)] px-0 relative shrink-0" data-name="Link" data-node-id="I24106:59684;24024:8198">
+                  <p className="font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] font-[var(--link\/text-style\/fontweight,normal)] leading-[var(--link\/text-style\/lineheight,20px)] relative shrink-0 text-[color:var(--token(\'color.link\'),#1868db)] text-[length:var(--🌮-font-size\/body-s,14px)]" data-node-id="I24106:59684;24024:8198;71522:53763">
+                    Learn more about work types
+                  </p>
+                  <div className="overflow-clip relative shrink-0 size-[14px]" data-name="Icon <ShortcutIcon>" data-node-id="I24106:59684;24024:8198;71522:53764">
+                    <div className="absolute content-stretch flex inset-0 items-center justify-center" data-name="❖ Icon (Beta)" data-node-id="I24106:59684;24024:8198;71522:53765">
+                      <div className="flex-[1_0_0] h-full min-h-px min-w-px relative shrink-0" data-name="icon <icon>" data-node-id="I24106:59684;24024:8198;71522:53765;12117:1336">
+                        <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59684;24024:8198;71522:53765;12117:1336;23232:9637">
+                          <img alt="" className="block max-w-none size-full" src={img7} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute left-0 overflow-clip size-[0.01px] top-0" data-name="URL (Hidden)" data-node-id="I24106:59684;24024:8198;71522:53766">
+                    <p className="absolute font-['SF_Pro_Text:Regular',_sans-serif] font-[var(--link\/text-style\/fontweight,normal)] leading-[var(--link\/text-style\/lineheight,20px)] left-0 opacity-0 text-[color:var(--token(\'color.link\'),#1868db)] text-[length:var(--link\/text-style\/fontsize,14px)] top-0" data-node-id="I24106:59684;24024:8198;71522:53767">
+                      Paste link here
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex flex-col items-center justify-center px-0 py-[var(--space\/300,24px)] relative rounded-[3px] shrink-0 w-full" data-name="Figma parts / Divider" data-node-id="24106:59665">
+              <div className="bg-[var(--token(\'color.border\'),rgba(11,18,40,0.14))] h-[2px] rounded-[1px] shrink-0 w-full" data-name="Divider" data-node-id="I24106:59665;86218:5512" />
+            </div>
+            <div className="content-stretch flex items-start relative shrink-0" data-name="<StatusField>" data-node-id="24106:59802">
+              <div className="content-stretch flex flex-col items-start relative shrink-0" data-name="Container" data-node-id="I24106:59802;24024:8209">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:59802;24024:8210">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:59802;24024:8211">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Status</p>
+                  </div>
+                </div>
+                <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] border-[var(--token(\'color.border\'),rgba(11,18,40,0.14))] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex items-center justify-center min-h-[32px] px-[var(--🌮-space\/padding\/👆-interactive\/👆-large,12px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Button (Early Access)" data-node-id="I24106:59802;24024:8236">
+                  <div className="content-stretch flex gap-[var(--🌮-space\/padding\/container\/xsmall,6px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24106:59802;24024:8236;81007:1322">
+                    <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Medium',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-m,14px)] text-center whitespace-nowrap" data-node-id="I24106:59802;24024:8236;81007:1324">
+                      <p className="leading-[var(--🌮-line-height\/body-m,20px)]">Backlog</p>
+                    </div>
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="<Icon> iconAfter" data-node-id="I24106:59802;24024:8236;81007:1325">
+                      <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59802;24024:8236;81007:1325;45785:1368">
+                        <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59802;24024:8236;81007:1325;45785:1368;45680:17631">
+                          <img alt="" className="block max-w-none size-full" src={img8} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="box-border content-stretch flex gap-[var(--token(\'space.050\'),4px)] items-center pb-[var(--space\/100,8px)] pt-[var(--space\/075,6px)] px-0 relative shrink-0" data-name="<Message>" data-node-id="I24106:59802;24024:8254">
+                  <p className="font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-s,12px)]" data-node-id="I24106:59802;24024:8254;13768:63709">
+                    This is the initial status upon creation
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-full" data-name="<SummaryField>" data-node-id="24106:59818">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59818;24032:4031">
+                <div className="box-border content-stretch flex font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] items-start not-italic pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 text-[length:var(--🌮-font-size\/body-s,12px)] w-full" data-name="Label" data-node-id="I24106:59818;24032:4032">
+                  <div className="flex flex-col justify-center leading-[0] relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] whitespace-nowrap" data-node-id="I24106:59818;24032:4033">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Summary</p>
+                  </div>
+                  <p className="leading-[var(--🌮-line-height\/body-s,16px)] relative shrink-0 text-[color:var(--token(\'color.text.danger\'),#ae2e24)]" data-node-id="I24106:59818;24032:4034">
+                    *
+                  </p>
+                </div>
+                <div className="bg-[var(--token(\'color.background.input.pressed\'),#ffffff)] border-[var(--token(\'color.border.focused\'),#4688ec)] border-[var(--🌮-border-width\/focused,2px)] border-solid box-border content-stretch flex gap-[var(--token(\'space.075\'),6px)] h-[40px] items-center p-[var(--token(\'space.100\'),8px)] relative rounded-[3px] shrink-0 w-full" data-name="❖ Text field" data-node-id="I24106:59818;24032:4035">
+                  <div className="content-stretch flex flex-[1_0_0] h-[20px] items-center min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59818;24032:4035;13076:30144">
+                    <div className="h-[16px] relative shrink-0 w-[6.123e_-15px]" data-name="Caret" data-node-id="I24106:59818;24032:4035;13076:30145">
+                      <div className="absolute bg-[var(--token(\'color.text\'),#292a2e)] h-[16px] left-[calc(50%+0.5px)] top-1/2 translate-x-[-50%] translate-y-[-50%] w-px" data-name="Caret" data-node-id="I24106:59818;24032:4035;13076:30145;918:2404" />
+                    </div>
+                    <p className="font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] not-italic relative shrink-0 text-[14px] text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)]" data-node-id="I24106:59818;24032:4035;13076:30146">
+                      &nbsp;
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start max-w-[350px] pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-[350px]" data-name="<ParentField>" data-node-id="24106:59827">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59827;24032:29649">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:59827;24032:29650">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:59827;24032:29651">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Parent</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex items-center relative rounded-[3px] shrink-0 w-full" data-name="❖ Select" data-node-id="I24106:59827;24032:29653">
+                  <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--token(\'space.075\'),6px)] h-[40px] items-center min-h-[40px] min-w-px p-[var(--token(\'space.100\'),8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:59827;24032:29653;14295:101128">
+                    <div className="content-stretch flex flex-[1_0_0] items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59827;24032:29653;18378:92176">
+                      <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:59827;24032:29653;13212:38031">
+                        Select parent
+                      </p>
+                    </div>
+                    <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:59827;24032:29653;13212:38032">
+                      <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59827;24032:29653;13212:38032;45785:1372">
+                        <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59827;24032:29653;13212:38032;45785:1372;45680:17631">
+                          <img alt="" className="block max-w-none size-full" src={img5} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="box-border content-stretch flex gap-[var(--token(\'space.050\'),4px)] items-center pb-0 pt-[var(--space\/075,6px)] px-0 relative shrink-0 w-full" data-name="<Message>" data-node-id="I24106:59827;24032:29674">
+                  <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-pre-wrap" data-node-id="I24106:59827;24032:29674;13768:63709">
+                    Your work type hierarchy determines the work items you can select here.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-full" data-name="<DescriptionField>" data-node-id="24106:59845">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59845;24054:57178">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:59845;24054:57179">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:59845;24054:57180">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Description</p>
+                  </div>
+                </div>
+                <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border border-[var(--token(\'color.border.input\'),#8c8f97)] border-solid box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] items-start p-[var(--space\/0,0px)] relative rounded-[4px] shrink-0 w-full" data-name="<WYSIWYG>" data-node-id="I24106:59845;24054:57182">
+                  <div className="content-stretch flex flex-col gap-[var(--space\/0,0px)] items-start relative shrink-0 w-full" data-name="<Container>" data-node-id="I24106:59845;24054:57182;23593:104287">
+                    <div className="box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] items-start pb-[var(--space\/0,0px)] pl-[var(--space\/250,20px)] pr-[var(--space\/100,8px)] pt-[var(--space\/100,8px)] relative shrink-0" data-name="<Leading>" data-node-id="I24106:59845;24054:57182;23593:104288">
+                      <div className="content-stretch flex gap-[var(--space\/0,0px)] items-center relative shrink-0 w-full" data-name="<EditorControls>" data-node-id="I24106:59845;24054:57182;24054:55699">
+                        <div className="box-border content-stretch flex items-center justify-center min-h-[24px] px-[var(--space\/050,4px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Button (Early Access)" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536">
+                          <div className="content-stretch flex gap-[var(--space\/0,0px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1145">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon> iconBefore" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1146">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1146;12117:1351">
+                                <div className="absolute bottom-[6.25%] left-0 right-0 top-[6.25%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1146;12117:1351;42216:29966">
+                                  <img alt="" className="block max-w-none size-full" src={img9} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="<Icon> iconAfter" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1148">
+                              <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1148;45785:1368">
+                                <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55536;81007:1148;45785:1368;45680:17631">
+                                  <img alt="" className="block max-w-none size-full" src={img8} />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="box-border content-stretch flex h-[24px] items-center justify-center px-[var(--space\/100,8px)] py-0 relative shrink-0" data-name="Figma parts / Split button / Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55537">
+                          <div className="h-full relative shrink-0 w-px" data-name="Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55537;51849:5213">
+                            <img alt="" className="block max-w-none size-full" src={img10} />
+                          </div>
+                        </div>
+                        <div className="content-stretch flex gap-[var(--space\/050,4px)] items-center relative shrink-0" data-name="<Container>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55538">
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55539">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55539;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55539;81040:5927;12117:1351">
+                                <div className="absolute inset-[6.25%_12.5%_6.25%_18.75%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55539;81040:5927;12117:1351;15262:19914">
+                                  <img alt="" className="block max-w-none size-full" src={img11} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55539;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55539;81040:5928;5768:2">
+                                Bold ⌘B
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55540">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55540;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55540;81040:5927;12117:1351">
+                                <div className="absolute inset-[6.25%_21.88%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55540;81040:5927;12117:1351;15262:19938">
+                                  <img alt="" className="block max-w-none size-full" src={img12} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55540;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55540;81040:5928;5768:2">
+                                Italic ⌘I
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55541">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55541;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55541;81040:5927;12117:1351">
+                                <div className="absolute bottom-[40.63%] left-0 right-0 top-[40.63%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55541;81040:5927;12117:1351;9598:74341">
+                                  <img alt="" className="block max-w-none size-full" src={img2} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55541;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55541;81040:5928;5768:2">
+                                More formattig
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="box-border content-stretch flex h-[24px] items-center justify-center px-[var(--space\/100,8px)] py-0 relative shrink-0" data-name="Figma parts / Split button / Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55542">
+                          <div className="h-full relative shrink-0 w-px" data-name="Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55542;51849:5213">
+                            <img alt="" className="block max-w-none size-full" src={img10} />
+                          </div>
+                        </div>
+                        <div className="box-border content-stretch flex items-center justify-center min-h-[24px] px-[var(--space\/050,4px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Button (Early Access)" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543">
+                          <div className="content-stretch flex gap-[var(--space\/0,0px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1145">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon> iconBefore" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1146">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1146;12117:1351">
+                                <div className="absolute bg-[var(--token(\'color.icon\'),#292a2e)] h-[3px] left-0 top-[13px] w-[16px]" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1146;12117:1351;23557:57187" />
+                                <div className="absolute left-0 size-[16px] top-0" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1146;12117:1351;23557:57186">
+                                  <div className="absolute bottom-[31.25%] left-[18.75%] right-[18.75%] top-0" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1146;12117:1351;23557:57186;19858:4755">
+                                    <img alt="" className="block max-w-none size-full" src={img13} />
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="<Icon> iconAfter" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1148">
+                              <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1148;45785:1368">
+                                <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55543;81007:1148;45785:1368;45680:17631">
+                                  <img alt="" className="block max-w-none size-full" src={img8} />
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="box-border content-stretch flex h-[24px] items-center justify-center px-[var(--space\/100,8px)] py-0 relative shrink-0" data-name="Figma parts / Split button / Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55544">
+                          <div className="h-full relative shrink-0 w-px" data-name="Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55544;51849:5213">
+                            <img alt="" className="block max-w-none size-full" src={img10} />
+                          </div>
+                        </div>
+                        <div className="content-stretch flex gap-[var(--space\/050,4px)] items-center relative shrink-0" data-name="<Container>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55545">
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] box-border content-stretch flex items-center justify-center px-[var(--space\/050,4px)] py-0 relative rounded-[4px] shrink-0 w-[24px]" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55546">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55546;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55546;81040:5927;12117:1351">
+                                <div className="absolute bottom-[17.19%] left-[3.13%] right-0 top-[17.19%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55546;81040:5927;12117:1351;42396:14499">
+                                  <img alt="" className="block max-w-none size-full" src={img14} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55546;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55546;81040:5928;5768:2">
+                                Bullet list ⌘⇧B
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] box-border content-stretch flex items-center justify-center px-[var(--space\/050,4px)] py-0 relative rounded-[4px] shrink-0 w-[24px]" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55547">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55547;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55547;81040:5927;12117:1351">
+                                <div className="absolute bottom-[6.25%] left-0 right-0 top-[6.25%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55547;81040:5927;12117:1351;42396:15486">
+                                  <img alt="" className="block max-w-none size-full" src={img15} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55547;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55547;81040:5928;5768:2">
+                                Numbered list ⌘⇧7
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="box-border content-stretch flex h-[24px] items-center justify-center px-[var(--space\/100,8px)] py-0 relative shrink-0" data-name="Figma parts / Split button / Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55548">
+                          <div className="h-full relative shrink-0 w-px" data-name="Divider" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55548;51849:5213">
+                            <img alt="" className="block max-w-none size-full" src={img10} />
+                          </div>
+                        </div>
+                        <div className="content-stretch flex gap-[var(--space\/050,4px)] items-center relative shrink-0" data-name="<Container>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55549">
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55550">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55550;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55550;81040:5927;12117:1351">
+                                <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55550;81040:5927;12117:1351;15137:17618">
+                                  <img alt="" className="block max-w-none size-full" src={img16} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55550;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55550;81040:5928;5768:2">
+                                Action item []
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55551">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55551;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55551;81040:5927;12117:1351">
+                                <div className="absolute inset-[6.675%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55551;81040:5927;12117:1351;9598:73641">
+                                  <img alt="" className="block max-w-none size-full" src={img17} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55551;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55551;81040:5928;5768:2">
+                                Link ⌘K
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55552">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55552;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55552;81040:5927;12117:1351">
+                                <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55552;81040:5927;12117:1351;46133:13413">
+                                  <img alt="" className="block max-w-none size-full" src={img18} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55552;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55552;81040:5928;5768:2">
+                                Add image, video, or file
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55553">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55553;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55553;81040:5927;12117:1351">
+                                <img alt="" className="block max-w-none size-full" src={img19} />
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55553;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55553;81040:5928;5768:2">
+                                Mention @
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55554">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55554;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55554;81040:5927;12117:1351">
+                                <img alt="" className="block max-w-none size-full" src={img20} />
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55554;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55554;81040:5928;5768:2">
+                                Emoji :
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55555">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55555;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55555;81040:5927;12117:1351">
+                                <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55555;81040:5927;12117:1351;9598:80537">
+                                  <img alt="" className="block max-w-none size-full" src={img21} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55555;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55555;81040:5928;5768:2">
+                                Table ⇧⌥T
+                              </p>
+                            </div>
+                          </div>
+                          <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] content-stretch flex items-center justify-center relative rounded-[4px] shrink-0" data-name="❖ Icon button" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55556">
+                            <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55556;81040:5927">
+                              <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55556;81040:5927;12117:1351">
+                                <div className="absolute bottom-[5.91%] left-0 right-0 top-[5.91%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55556;81040:5927;12117:1351;9601:85329">
+                                  <img alt="" className="block max-w-none size-full" src={img22} />
+                                </div>
+                              </div>
+                            </div>
+                            <div className="absolute bg-[var(--token(\'color.background.neutral.bold\'),#292a2e)] box-border content-stretch flex items-center justify-center left-[calc(50%+0.5px)] max-w-[420px] opacity-0 overflow-clip px-[var(--token(\'space.075\'),6px)] py-[var(--token(\'space.025\'),2px)] rounded-[3px] top-[28px] translate-x-[-50%]" data-name="<Tooltip>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55556;81040:5928">
+                              <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-s,16px)] min-h-px min-w-px not-italic overflow-ellipsis overflow-hidden relative shrink-0 text-[12px] text-[color:var(--token(\'color.text.inverse\'),#ffffff)] whitespace-nowrap" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55556;81040:5928;5768:2">
+                                Code snippet ````{" "}
+                              </p>
+                            </div>
+                          </div>
+                          <div className="box-border content-stretch flex items-center justify-center min-h-[24px] px-[var(--space\/050,4px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Button (Early Access)" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557">
+                            <div className="content-stretch flex gap-[var(--space\/0,0px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1145">
+                              <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.050\'),4px)] relative shrink-0" data-name="<Icon> iconBefore" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1146">
+                                <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1146;12117:1351">
+                                  <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1146;12117:1351;9604:89622">
+                                    <img alt="" className="block max-w-none size-full" src={img23} />
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="<Icon> iconAfter" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1148">
+                                <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1148;45785:1368">
+                                  <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59845;24054:57182;24054:55699;24054:55557;81007:1148;45785:1368;45680:17631">
+                                    <img alt="" className="block max-w-none size-full" src={img8} />
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] h-[118px] items-start p-[var(--space\/250,20px)] relative shrink-0 w-full" data-name="<Trailing>" data-node-id="I24106:59845;24054:57182;23593:104305">
+                      <div className="box-border content-stretch flex gap-[var(--space\/0,0px)] items-center px-[var(--space\/100,8px)] py-[var(--space\/0,0px)] relative shrink-0 w-full" data-name="<Container>" data-node-id="I24106:59845;24054:57182;23593:104306">
+                        <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:59845;24054:57182;23593:104307">
+                          Paste a Conflunce link here, and we can help generate the description from the page's content
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start max-w-[350px] pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-[350px]" data-name="<PriorityField>" data-node-id="24106:59988">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:59988;24054:57431">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:59988;24054:57432">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:59988;24054:57433">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Priority</p>
+                  </div>
+                </div>
+                <button className="box-border content-stretch cursor-pointer flex items-center overflow-visible p-0 relative rounded-[3px] shrink-0 w-full" data-name="<SelectWithLeadingElement>" data-node-id="I24106:59988;24054:57435">
+                  <div className="h-[40px] shrink-0 w-0" data-name=".minheight-controller (40px)" data-node-id="I24106:59988;24054:57435;24020:11418" />
+                  <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-stroke\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--space\/100,8px)] h-[40px] items-center min-h-px min-w-px pl-[var(--space\/150,12px)] pr-[var(--space\/100,8px)] py-[var(--space\/100,8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:59988;24054:57435;24020:11419">
+                    <div className="content-stretch flex items-center justify-center relative shrink-0" data-name="size=medium (16px), spacing=none" data-node-id="I24106:59988;24054:57435;24020:20777">
+                      <div className="relative shrink-0 size-[16px]" data-name="icon <icon>" data-node-id="I24106:59988;24054:57435;24020:20777;12117:1336">
+                        <div className="absolute inset-[31.25%_12.5%]" data-name="Icon" data-node-id="I24106:59988;24054:57435;24020:20777;12117:1336;9673:32072;44484:41166">
+                          <img alt="" className="block max-w-none size-full" src={img24} />
+                        </div>
+                      </div>
+                    </div>
+                    <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:59988;24054:57435;24020:11420">
+                      Medium
+                    </p>
+                    <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:59988;24054:57435;24020:11421">
+                      <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:59988;24054:57435;24020:11421;45785:1372">
+                        <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:59988;24054:57435;24020:11421;45785:1372;45680:17631">
+                          <img alt="" className="block max-w-none size-full" src={img5} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+                <button className="box-border content-stretch cursor-pointer flex gap-[var(--link\/text-style\/gap,4.199999809265137px)] items-center overflow-visible pb-0 pt-[var(--space\/050,4px)] px-0 relative shrink-0" data-name="Link" data-node-id="I24106:59988;24054:57436">
+                  <p className="font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] font-[var(--link\/text-style\/fontweight,normal)] leading-[var(--link\/text-style\/lineheight,20px)] relative shrink-0 text-[color:var(--token(\'color.link\'),#1868db)] text-[length:var(--🌮-font-size\/body-s,14px)]" data-node-id="I24106:59988;24054:57436;71522:53763">
+                    Learn more about priority levels
+                  </p>
+                  <div className="overflow-clip relative shrink-0 size-[14px]" data-name="Icon <ShortcutIcon>" data-node-id="I24106:59988;24054:57436;71522:53764">
+                    <div className="absolute content-stretch flex inset-0 items-center justify-center" data-name="❖ Icon (Beta)" data-node-id="I24106:59988;24054:57436;71522:53765">
+                      <div className="flex-[1_0_0] h-full min-h-px min-w-px relative shrink-0" data-name="icon <icon>" data-node-id="I24106:59988;24054:57436;71522:53765;12117:1336">
+                        <div className="absolute inset-[6.25%]" data-name="Icon" data-node-id="I24106:59988;24054:57436;71522:53765;12117:1336;23232:9637">
+                          <img alt="" className="block max-w-none size-full" src={img25} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="absolute left-0 overflow-clip size-[0.01px] top-0" data-name="URL (Hidden)" data-node-id="I24106:59988;24054:57436;71522:53766">
+                    <p className="absolute font-['SF_Pro_Text:Regular',_sans-serif] font-[var(--link\/text-style\/fontweight,normal)] leading-[var(--link\/text-style\/lineheight,20px)] left-0 opacity-0 text-[color:var(--token(\'color.link\'),#1868db)] text-[length:var(--link\/text-style\/fontsize,14px)] top-0" data-node-id="I24106:59988;24054:57436;71522:53767">
+                      Paste link here
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start max-w-[350px] pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-[350px]" data-name="<LabelsField>" data-node-id="24106:60017">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:60017;24054:57488">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:60017;24054:57489">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:60017;24054:57490">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Labels</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex items-center relative rounded-[3px] shrink-0 w-full" data-name="❖ Select" data-node-id="I24106:60017;24054:57492">
+                  <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--token(\'space.075\'),6px)] h-[40px] items-center min-h-[40px] min-w-px p-[var(--token(\'space.100\'),8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:60017;24054:57492;14295:101128">
+                    <div className="content-stretch flex flex-[1_0_0] items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:60017;24054:57492;18378:92176">
+                      <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:60017;24054:57492;13212:38031">
+                        Select label
+                      </p>
+                    </div>
+                    <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:60017;24054:57492;13212:38032">
+                      <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:60017;24054:57492;13212:38032;45785:1372">
+                        <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:60017;24054:57492;13212:38032;45785:1372;45680:17631">
+                          <img alt="" className="block max-w-none size-full" src={img5} />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-full" data-name="<AttachmentField>" data-node-id="24106:60032">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:60032;24054:59097">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:60032;24054:59098">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:60032;24054:59099">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Attachment</p>
+                  </div>
+                </div>
+                <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border border-[var(--token(\'color.border.input\'),#8c8f97)] border-dashed relative rounded-[4px] shrink-0 w-full" data-name="Slot <any>" data-node-id="I24106:60032;24054:59101">
+                  <div className="box-border content-stretch flex gap-[var(--space\/075,6px)] items-center justify-center overflow-clip p-[var(--space\/150,12px)] relative rounded-[inherit] w-full">
+                    <div className="relative shrink-0 size-[16px]" data-name="Multi-purpose / Cloud arrow up" data-node-id="I24106:60032;24054:59101;23593:72926">
+                      <div className="absolute bottom-0 left-0 right-0 top-[9.38%]" data-name="Icon" data-node-id="I24106:60032;24054:59101;23593:72926;33429:9132">
+                        <img alt="" className="block max-w-none size-full" src={img26} />
+                      </div>
+                    </div>
+                    <p className="font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-m,14px)]" data-node-id="I24106:60032;24054:59101;23593:72927">
+                      Drop files to attach or
+                    </p>
+                    <div className="bg-[var(--token(\'color.background.neutral.subtle\'),rgba(0,0,0,0))] border-[var(--token(\'color.border\'),rgba(11,18,40,0.14))] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex items-center justify-center min-h-[32px] px-[var(--🌮-space\/padding\/👆-interactive\/👆-large,12px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Button (Early Access)" data-node-id="I24106:60032;24054:59101;23593:72928">
+                      <div className="content-stretch flex gap-[var(--🌮-space\/padding\/container\/xsmall,6px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24106:60032;24054:59101;23593:72928;81007:1322">
+                        <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Medium',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] text-center whitespace-nowrap" data-node-id="I24106:60032;24054:59101;23593:72928;81007:1324">
+                          <p className="leading-[var(--🌮-line-height\/body-m,20px)]">Browse</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex items-start max-w-[350px] pb-0 pt-[var(--space\/200,16px)] px-0 relative shrink-0 w-[350px]" data-name="<LinkedWorkItemField>" data-node-id="24106:60048">
+              <div className="content-stretch flex flex-[1_0_0] flex-col items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:60048;24061:59443">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:60048;24061:59444">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:60048;24061:59445">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Linked work items</p>
+                  </div>
+                </div>
+                <div className="content-stretch flex flex-col gap-[var(--space\/100,8px)] items-start relative shrink-0 w-full" data-name="Inputs" data-node-id="I24106:60048;24061:59569">
+                  <button className="box-border content-stretch cursor-pointer flex items-center overflow-visible p-0 relative rounded-[3px] shrink-0 w-full" data-name="❖ Select" data-node-id="I24106:60048;24061:59502">
+                    <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--token(\'space.075\'),6px)] h-[40px] items-center min-h-[40px] min-w-px p-[var(--token(\'space.100\'),8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:60048;24061:59502;14295:105735">
+                      <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:60048;24061:59502;13212:38981">
+                        Added to idea
+                      </p>
+                      <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:60048;24061:59502;13223:38402">
+                        <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:60048;24061:59502;13223:38402;45785:1372">
+                          <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:60048;24061:59502;13223:38402;45785:1372;45680:17631">
+                            <img alt="" className="block max-w-none size-full" src={img5} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+                  <div className="content-stretch flex items-center relative rounded-[3px] shrink-0 w-full" data-name="❖ Select" data-node-id="I24106:60048;24061:59513">
+                    <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex flex-[1_0_0] gap-[var(--token(\'space.075\'),6px)] h-[40px] items-center min-h-[40px] min-w-px p-[var(--token(\'space.100\'),8px)] relative rounded-[3px] shrink-0" data-name="Text field" data-node-id="I24106:60048;24061:59513;14295:101128">
+                      <div className="content-stretch flex flex-[1_0_0] items-start min-h-px min-w-px relative shrink-0" data-name="Container" data-node-id="I24106:60048;24061:59513;18378:92176">
+                        <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtlest\'),#6b6e76)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:60048;24061:59513;13212:38031">
+                          Select work item
+                        </p>
+                      </div>
+                      <div className="box-border content-stretch flex items-center justify-center p-[var(--token(\'space.075\'),6px)] relative shrink-0" data-name="<ChevronDownIcon>" data-node-id="I24106:60048;24061:59513;13212:38032">
+                        <div className="relative shrink-0 size-[9px]" data-name="icon <icon>" data-node-id="I24106:60048;24061:59513;13212:38032;45785:1372">
+                          <div className="absolute inset-[31.06%_9.19%_23.44%_9.19%]" data-name="Icon" data-node-id="I24106:60048;24061:59513;13212:38032;45785:1372;45680:17631">
+                            <img alt="" className="block max-w-none size-full" src={img5} />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="box-border content-stretch flex flex-col gap-[var(--token(\'space.0\'),0px)] items-start px-0 py-[var(--space\/200,16px)] relative shrink-0 w-full" data-name="<AssigneeField>" data-node-id="24106:60092">
+              <div className="content-stretch flex flex-col items-start relative shrink-0 w-full" data-name="Container" data-node-id="I24106:60092;24106:59637">
+                <div className="box-border content-stretch flex items-start pb-[var(--space\/050,4px)] pt-0 px-0 relative shrink-0 w-full" data-name="Label" data-node-id="I24106:60092;24106:59638">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Bold',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-s,12px)] whitespace-nowrap" data-node-id="I24106:60092;24106:59639">
+                    <p className="leading-[var(--🌮-line-height\/body-s,16px)]">Assignee</p>
+                  </div>
+                  <div className="absolute content-stretch flex gap-[var(--link\/text-style\/gap,4.199999809265137px)] h-[16px] items-center right-0 top-0" data-name="Link" data-node-id="I24106:60092;24061:59398">
+                    <p className="[text-decoration-skip-ink:none] [text-underline-position:from-font] decoration-solid font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] font-[var(--link\/text-style\/fontweight,normal)] leading-[var(--link\/text-style\/lineheight,20px)] relative shrink-0 text-[color:var(--token(\'color.link\'),#1868db)] text-[length:var(--link\/text-style\/fontsize,14px)] underline" data-node-id="I24106:60092;24061:59398;71522:53727">
+                      Assign to me
+                    </p>
+                    <div className="absolute left-0 overflow-clip size-[0.01px] top-0" data-name="URL (Hidden)" data-node-id="I24106:60092;24061:59398;71522:53729">
+                      <p className="absolute font-['SF_Pro_Text:Regular',_sans-serif] font-[var(--link\/text-style\/fontweight,normal)] leading-[var(--link\/text-style\/lineheight,20px)] left-0 opacity-0 text-[color:var(--token(\'color.link\'),#1868db)] text-[length:var(--link\/text-style\/fontsize,14px)] top-0" data-node-id="I24106:60092;24061:59398;71522:53730">
+                        Paste link here
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-border-width\/default,1px)] border-solid box-border content-stretch flex gap-[var(--token(\'space.075\'),6px)] items-center p-[var(--token(\'space.100\'),8px)] relative rounded-[3px] shrink-0 w-full" data-name="Slot <any>" data-node-id="I24106:60092;24106:59641">
+                  <div className="box-border content-stretch flex items-center justify-center pl-0 pr-[var(--space\/050,4px)] py-0 relative shrink-0" data-name="<Component>" data-node-id="I24106:60092;24106:59641;13078:31852">
+                    <div className="bg-[var(--token(\'elevation.surface\'),#ffffff)] border-2 border-[var(--token(\'elevation.surface.overlay\'),#ffffff)] border-solid box-border content-stretch flex items-start relative rounded-[64px] shrink-0" data-name="icon <icon>" data-node-id="I24106:60092;24106:59641;13078:31852;12117:1336">
+                      <div className="relative shrink-0 size-[24px]" data-name="avatar image" data-node-id="I24106:60092;24106:59641;13078:31852;12117:1336;15155:91544">
+                        <img alt="" className="block max-w-none size-full" height="24" src={img27} width="24" />
+                      </div>
+                    </div>
+                  </div>
+                  <p className="flex-[1_0_0] font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] h-[20px] leading-[var(--🌮-line-height\/body-m,20px)] min-h-px min-w-px not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-pre-wrap" data-node-id="I24106:60092;24106:59641;13078:31854">
+                    Automatic
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="border-[var(--token(\'color.border\'),rgba(11,18,40,0.14))] border-b-0 border-l-0 border-r-0 border-solid border-t box-border content-stretch flex gap-[42px] items-center pb-[var(--space\/300,24px)] pt-[var(--space\/200,16px)] px-[var(--space\/300,24px)] relative shrink-0 w-full" data-name="<DialogFooter>" data-node-id="24108:250826">
+          <div className="box-border content-stretch flex flex-[1_0_0] flex-col gap-[var(--space\/0,0px)] items-start justify-center min-h-px min-w-px p-[var(--space\/0,0px)] relative shrink-0" data-name="<Leading>" data-node-id="I24108:250826;24108:249618">
+            <div className="content-stretch flex gap-[var(--token(\'space.050\'),4px)] h-[32px] items-center relative shrink-0" data-name="state=default, isChecked=false, isIndeterminate=false, isInvalid=false, isDisabled=false" data-node-id="I24108:250826;24108:249654">
+              <div className="content-stretch flex items-start overflow-clip relative shrink-0" data-name="Checkbox Container" data-node-id="I24108:250826;24108:249654;13697:68875">
+                <button className="box-border content-stretch cursor-pointer flex gap-[8px] items-center overflow-visible p-[5px] relative shrink-0 size-[24px]" data-name="<CheckboxItem>" data-node-id="I24108:250826;24108:249654;13135:34356">
+                  <div className="bg-[var(--token(\'color.background.input\'),#ffffff)] border-[var(--token(\'color.border.input\'),#8c8f97)] border-[var(--🌮-border-width\/default,1px)] border-solid rounded-[2px] shrink-0 size-[14px]" data-name="Box" data-node-id="I24108:250826;24108:249654;13135:34356;32224:94500" />
+                </button>
+              </div>
+              <div className="content-stretch flex items-start relative shrink-0" data-name="Label" data-node-id="I24108:250826;24108:249654;13135:34445">
+                <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Regular',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text\'),#292a2e)] text-[length:var(--🌮-font-size\/body-m,14px)] whitespace-nowrap" data-node-id="I24108:250826;24108:249654;13135:33391">
+                  <p className="leading-[var(--🌮-line-height\/body-m,20px)]">Create another</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div className="box-border content-stretch flex flex-col gap-[var(--space\/0,0px)] items-start p-[var(--space\/0,0px)] relative shrink-0" data-name="<Trailing>" data-node-id="I24108:250826;24108:249622">
+            <div className="box-border content-stretch flex gap-[var(--space\/100,8px)] items-center pl-[var(--space\/0,0px)] pr-0 py-0 relative shrink-0 w-full" data-name="<Actions>" data-node-id="I24108:250826;24108:249623">
+              <div className="box-border content-stretch flex items-center justify-center min-h-[32px] px-[var(--🌮-space\/padding\/👆-interactive\/👆-large,12px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Link button" data-node-id="I24108:250826;24108:250099">
+                <div className="content-stretch flex gap-[var(--🌮-space\/padding\/container\/xsmall,6px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24108:250826;24108:250099;81040:27743">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Medium',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.subtle\'),#505258)] text-[length:var(--🌮-font-size\/body-m,14px)] text-center whitespace-nowrap" data-node-id="I24108:250826;24108:250099;81040:27745">
+                    <p className="leading-[var(--🌮-line-height\/body-m,20px)]">Cancel</p>
+                  </div>
+                </div>
+              </div>
+              <div className="bg-[var(--token(\'color.background.brand.bold\'),#1868db)] box-border content-stretch flex items-center justify-center min-h-[32px] px-[var(--🌮-space\/padding\/👆-interactive\/👆-large,12px)] py-0 relative rounded-[var(--🌮-radius\/medium,4px)] shrink-0" data-name="❖ Link button" data-node-id="I24108:250826;24108:250764">
+                <div className="content-stretch flex gap-[var(--🌮-space\/padding\/container\/xsmall,6px)] items-center justify-center relative shrink-0" data-name="Container" data-node-id="I24108:250826;24108:250764;81040:27883">
+                  <div className="flex flex-col font-[font-family:var(--🌮-font-family\/body,'Atlassian_Sans:Medium',_sans-serif)] justify-center leading-[0] not-italic relative shrink-0 text-[color:var(--token(\'color.text.inverse\'),#ffffff)] text-[length:var(--🌮-font-size\/body-m,14px)] text-center whitespace-nowrap" data-node-id="I24108:250826;24108:250764;81040:27885">
+                    <p className="leading-[var(--🌮-line-height\/body-m,20px)]">Create</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function CreateWorkItemDialogLarge1() {
+  return <CreateWorkItemDialogLarge />;
+}
+
+### Content Block 2 (Text)
+SUPER CRITICAL: The generated React+Tailwind code MUST be converted to match the target project's technology stack and styling system.
+1. Analyze the target codebase to identify: technology stack, styling approach, component patterns, and design tokens
+2. Convert React syntax to the target framework/library
+3. Transform all Tailwind classes to the target styling system while preserving exact visual design
+4. Follow the project's existing patterns and conventions
+DO NOT install any Tailwind as a dependency unless the user instructs you to do so.
+
+
+### Content Block 3 (Text)
+Node ids have been added to the code as data attributes, e.g. `data-node-id="1:2"`.
+
+### Content Block 4 (Text)
+These styles are contained in the design: 🌮 Heading/M: Font(family: "Atlassian Sans", style: Bold, size: 20, weight: 653, lineHeight: 24), 🌮 Body/S/Regular: Font(family: "Atlassian Sans", style: Regular, size: 12, weight: 400, lineHeight: 16), 🌮 Body/M (Default)/Regular: Font(family: "Atlassian Sans", style: Regular, size: 14, weight: 400, lineHeight: 20), 🌮 Body/S/Bold: Font(family: "Atlassian Sans", style: Bold, size: 12, weight: 653, lineHeight: 16), Projects/Code: , 🌮 Body/M (Default)/Medium: Font(family: "Atlassian Sans", style: Medium, size: 14, weight: 500, lineHeight: 20), Humans/Silhouette: .
+
+### Content Block 5 (Text)
+IMPORTANT: After you call this tool, you MUST call get_screenshot to get a screenshot of the node for context.
+
+</mcp_external_output>

@@ -1,0 +1,3925 @@
+/* eslint-disable import/no-extraneous-dependencies, @repo/internal/fs/filename-pattern-match, @atlaskit/ui-styling-standard/enforce-style-prop, @atlassian/tangerine/import/entry-points, @atlaskit/ui-styling-standard/no-global-styles */
+import { useState, useEffect, useCallback, useRef, useLayoutEffect, useMemo } from "react";
+
+import AppProvider from "@atlaskit/app-provider";
+import Avatar from "@atlaskit/avatar";
+import Button, { IconButton } from "@atlaskit/button/new";
+import Checkbox from "@atlaskit/checkbox";
+import DropdownMenu, {
+  DropdownItem,
+  DropdownItemGroup,
+} from "@atlaskit/dropdown-menu";
+import AddIcon from "@atlaskit/icon/core/add";
+import ArrowRightIcon from "@atlaskit/icon/core/arrow-right";
+import CalendarIcon from "@atlaskit/icon/core/calendar";
+import CheckboxCheckedIcon from "@atlaskit/icon/core/checkbox-checked";
+import ChevronDownIcon from "@atlaskit/icon/core/chevron-down";
+import ChevronLeftIcon from "@atlaskit/icon/core/chevron-left";
+import ChevronRightIcon from "@atlaskit/icon/core/chevron-right";
+import CrossIcon from "@atlaskit/icon/core/cross";
+import DeleteIcon from "@atlaskit/icon/core/delete";
+import EditIcon from "@atlaskit/icon/core/edit";
+import EyeOpenIcon from "@atlaskit/icon/core/eye-open";
+import PersonIcon from "@atlaskit/icon/core/person";
+import TaskIcon from "@atlaskit/icon/core/task";
+import RefreshIcon from "@atlaskit/icon/core/refresh";
+import SearchIcon from "@atlaskit/icon/core/search";
+import CustomizeIcon from "@atlaskit/icon/core/customize";
+import TableColumnsDistributeIcon from "@atlaskit/icon/core/table-columns-distribute";
+import ShowMoreHorizontalIcon from "@atlaskit/icon/core/show-more-horizontal";
+import LinkExternalIcon from "@atlaskit/icon/core/link-external";
+import GrowDiagonalIcon from "@atlaskit/icon/core/grow-diagonal";
+import ShrinkDiagonalIcon from "@atlaskit/icon/core/shrink-diagonal";
+import LightbulbIcon from "@atlaskit/icon/core/lightbulb";
+import DataNumberIcon from "@atlaskit/icon/core/data-number";
+import AtlassianIntelligenceIcon from "@atlaskit/icon/core/atlassian-intelligence";
+import QuestionCircleIcon from "@atlaskit/icon/core/question-circle";
+// Work item type icons - Using existing and available icons
+import BugIcon from "@atlaskit/icon/core/bug";
+import PageIcon from "@atlaskit/icon/core/page";
+import FlagIcon from "@atlaskit/icon/core/flag-filled";
+import ListBulletedIcon from "@atlaskit/icon/core/list-bulleted";
+import FilterIcon from "@atlaskit/icon/core/filter";
+import Lozenge from "@atlaskit/lozenge";
+import { Main } from "@atlaskit/navigation-system/layout/main";
+import { Root as PageLayoutRoot } from "@atlaskit/navigation-system/layout/root";
+import Textfield from "@atlaskit/textfield";
+import TextArea from "@atlaskit/textarea";
+import Tabs, { Tab, TabList } from "@atlaskit/tabs";
+import Toggle from "@atlaskit/toggle";
+import { token } from "@atlaskit/tokens";
+import Select from "@atlaskit/select";
+import { Label } from "@atlaskit/form";
+import {
+  DndContext,
+  DragEndEvent,
+  DragOverlay,
+  useDraggable,
+  useDroppable,
+  closestCenter,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from "@dnd-kit/core";
+
+import { ProjectHeader } from "../components/project-header";
+import { SideNavigation } from "../components/side-navigation";
+import { TopNavigation } from "../components/top-navigation";
+import { ViewControlBar } from "../components/view-control-bar";
+import type { FilterState } from "../components/filter-flyout";
+import { FilterPopover } from "../components/filter-popover";
+import { ViewSettingsPanel } from "../components/view-settings-panel";
+import { FormsView } from "../components/forms-view";
+import { AvatarStack } from "../components/avatar-stack";
+import { ListView } from "../components/views/list-view";
+import { BoardView } from "../components/views/board-view";
+import { CalendarView } from "../components/views/calendar-view";
+import { TimelineView } from "../components/views/timeline-view";
+import { resolveFeatureFlags } from "../utils/feature-flags";
+import { ThemeWrapper } from "../utils/theme-wrapper";
+import { generateSpaceAvatar } from "../utils/space-utils";
+import { useJiraData, useFilteredWorkItems, updateWorkItemStatus } from "../contexts/jira-data";
+import type { WorkItem, FilterConfig } from "@shared/types";
+
+import "../styles/globals.css";
+
+resolveFeatureFlags();
+
+interface Comment {
+  author: string;
+  time: string;
+  text: string;
+}
+
+interface Issue {
+  id: string;
+  key: string;
+  title: string;
+  status: string;
+  type?: string;
+  assignee?: string;
+  avatarSrc?: string;
+  description?: string;
+  startDate?: string;
+  dueDate?: string;
+  comments?: Comment[];
+  createdAt?: string;
+  dueDateRaw?: string;
+  spend?: number;
+  specialness?: number;
+  forecasted?: number;
+}
+
+interface FormulaColumn {
+  name: string;
+  formula: string;
+}
+
+const sampleIssues: Issue[] = [
+  {
+    id: "4",
+    key: "BG-4",
+    title: "Create landing page design",
+    status: "To Do",
+    assignee: "Sarah Chen",
+    description: "Design and develop a modern, responsive landing page that showcases our product's key features and benefits. The page should include a hero section, feature highlights, customer testimonials, and a clear call-to-action.",
+    startDate: "Mar 1, 2025",
+    dueDate: "Mar 15, 2025",
+    spend: 5000,
+    specialness: 8.5,
+    forecasted: 6000,
+    comments: [
+      {
+        author: "Mike Johnson",
+        time: "2 hours ago",
+        text: "Looking good! The hero section design is coming along nicely. Let's make sure we add the customer testimonials section by end of day.",
+      },
+      {
+        author: "Sarah Chen",
+        time: "5 hours ago",
+        text: "Started working on the responsive design. Mobile view is looking great so far!",
+      },
+    ],
+  },
+  {
+    id: "5",
+    key: "BG-5",
+    title: "Develop email campaign template",
+    status: "To Do",
+    assignee: "Alex Martinez",
+    description: "Create a professional and engaging email template for our upcoming product launch campaign. The template should be mobile-responsive, include dynamic content blocks, and follow our brand guidelines.",
+    startDate: "Mar 3, 2025",
+    dueDate: "Mar 18, 2025",
+    spend: 3200,
+    specialness: 6.2,
+    forecasted: 4500,
+    comments: [
+      {
+        author: "Emily Rodriguez",
+        time: "1 day ago",
+        text: "Please make sure to include A/B testing variations for the subject line and call-to-action buttons.",
+      },
+      {
+        author: "Alex Martinez",
+        time: "2 days ago",
+        text: "I've reviewed the requirements. Will start with the desktop version first, then optimize for mobile.",
+      },
+    ],
+  },
+  {
+    id: "6",
+    key: "BG-6",
+    title: "Social media strategy planning",
+    status: "To Do",
+    assignee: "Jordan Lee",
+    description: "Develop a comprehensive social media strategy for Q2 2025. Include platform selection, content calendar, engagement tactics, and KPI measurements. Focus on increasing brand awareness and community engagement.",
+    startDate: "Mar 5, 2025",
+    dueDate: "Mar 22, 2025",
+    spend: 7500,
+    specialness: 9.1,
+    forecasted: 8000,
+    comments: [
+      {
+        author: "Mike Johnson",
+        time: "3 hours ago",
+        text: "Let's prioritize Instagram and LinkedIn based on our target audience analysis.",
+      },
+      {
+        author: "Jordan Lee",
+        time: "1 day ago",
+        text: "Gathering data from our previous campaigns to inform the strategy. Should have initial draft by next week.",
+      },
+    ],
+  },
+  {
+    id: "7",
+    key: "BG-7",
+    title: "Brand guidelines documentation",
+    status: "To Do",
+    assignee: "Taylor Kim",
+    description: "Create comprehensive brand guidelines documentation covering logo usage, color palette, typography, tone of voice, and visual style. This will serve as the single source of truth for all brand-related decisions.",
+    startDate: "Mar 8, 2025",
+    dueDate: "Mar 25, 2025",
+    spend: 4100,
+    specialness: 7.8,
+    forecasted: 5000,
+    comments: [
+      {
+        author: "Sarah Chen",
+        time: "4 hours ago",
+        text: "Make sure to include examples of correct and incorrect usage for each guideline section.",
+      },
+      {
+        author: "Taylor Kim",
+        time: "1 day ago",
+        text: "Working on the color palette section. Will need design team review before finalizing.",
+      },
+    ],
+  },
+  {
+    id: "8",
+    key: "BG-8",
+    title: "Market research analysis",
+    status: "To Do",
+    assignee: "Casey Wong",
+    description: "Conduct in-depth market research to identify trends, opportunities, and potential challenges in our target markets. Analyze customer demographics, buying behaviors, and competitive landscape to inform our product roadmap.",
+    startDate: "Mar 10, 2025",
+    dueDate: "Mar 28, 2025",
+    spend: 12000,
+    specialness: 9.5,
+    forecasted: 15000,
+    comments: [
+      {
+        author: "Emily Rodriguez",
+        time: "6 hours ago",
+        text: "Can you also include data on emerging markets in Southeast Asia? That could be valuable for our expansion plans.",
+      },
+      {
+        author: "Casey Wong",
+        time: "2 days ago",
+        text: "Survey responses are coming in strong. Already have 500+ participants.",
+      },
+    ],
+  },
+  {
+    id: "9",
+    key: "BG-9",
+    title: "Competitor analysis report",
+    status: "To Do",
+    assignee: "Morgan Patel",
+    description: "Prepare a detailed competitive analysis report examining our top 5 competitors. Include their product offerings, pricing strategies, market positioning, strengths, weaknesses, and recent developments. Provide actionable insights for our strategic planning.",
+    startDate: "Mar 15, 2025",
+    dueDate: "Apr 2, 2025",
+    spend: 6800,
+    specialness: 8.3,
+    forecasted: 8500,
+    comments: [
+      {
+        author: "Mike Johnson",
+        time: "5 hours ago",
+        text: "Focus on their recent product launches and how they've been received by the market.",
+      },
+      {
+        author: "Morgan Patel",
+        time: "1 day ago",
+        text: "I've identified the key competitors. Now diving deep into their pricing models and customer reviews.",
+      },
+    ],
+  },
+];
+
+function IssueCard({ issue, index, onClick }: { issue: Issue; index: number; onClick?: (issue: Issue) => void }) {
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({
+    id: issue.id,
+    data: { issue },
+  });
+
+  // Helper function to get status appearance based on status text
+  const getStatusAppearance = (status: string): "default" | "success" | "inprogress" | "removed" => {
+    const normalizedStatus = status.toLowerCase().replace(/\s+/g, '-');
+    
+    if (normalizedStatus === 'done') {
+      return "success"; // Green
+    } else if (normalizedStatus === 'in-progress' || normalizedStatus === 'blocked' || normalizedStatus === 'in-review') {
+      return "inprogress"; // Blue
+    } else if (normalizedStatus === 'to-do' || normalizedStatus === 'todo') {
+      return "default"; // Gray
+    }
+    
+    // Default fallback
+    return "default";
+  };
+
+  if (isDragging) {
+    return (
+      <div
+        ref={setNodeRef}
+        style={{
+          height: "0",
+          marginBottom: "0",
+          opacity: 0,
+          overflow: "hidden",
+        }}
+      />
+    );
+  }
+
+  return (
+    <div
+      ref={setNodeRef}
+      {...listeners}
+      {...attributes}
+      style={{
+        backgroundColor: token("elevation.surface"),
+        border: `${token("border.width")} solid ${token("color.border")}`,
+        borderRadius: token("border.radius"),
+        padding: token("space.150"),
+        marginBottom: token("space.100"),
+        cursor: "grab",
+      }}
+      onClick={() => onClick?.(issue)}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.backgroundColor = token("color.background.neutral.subtle.hovered");
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.backgroundColor = token("elevation.surface");
+      }}
+    >
+      <div
+        style={{
+          fontSize: "14px",
+          color: token("color.text.subtle"),
+          marginBottom: token("space.100"),
+          fontWeight: 500,
+        }}
+      >
+        {issue.title}
+      </div>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.075") }}>
+          <CheckboxCheckedIcon label="" size="small" color={token("color.icon.accent.blue")} />
+          <span
+            style={{
+              fontSize: "14px",
+              color: token("color.text"),
+              fontWeight: 500,
+            }}
+          >
+            {issue.key}
+          </span>
+        </div>
+        <Lozenge appearance={getStatusAppearance(issue.status)} isBold={false}>
+          <span style={{ fontSize: "11px" }}>{issue.status}</span>
+        </Lozenge>
+      </div>
+    </div>
+  );
+}
+
+function BoardColumn({ title, issues, onIssueClick, status }: { title: string; issues: Issue[]; onIssueClick?: (issue: Issue) => void; status: string }) {
+  const [isCreating, setIsCreating] = useState(false);
+  const [newTaskTitle, setNewTaskTitle] = useState("");
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const { setNodeRef, isOver } = useDroppable({
+    id: status,
+  });
+
+  const handleCreateClick = () => {
+    setIsCreating(true);
+  };
+
+  const handleCancel = () => {
+    setIsCreating(false);
+    setNewTaskTitle("");
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newTaskTitle.trim()) {
+      console.log("Create task:", newTaskTitle);
+      setNewTaskTitle("");
+      setIsCreating(false);
+    }
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (formRef.current && !formRef.current.contains(event.target as Node)) {
+        handleCancel();
+      }
+    };
+
+    if (isCreating) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [isCreating]);
+
+  // Helper function to get status appearance based on status text
+  const getStatusAppearance = (status: string): "default" | "success" | "inprogress" | "removed" => {
+    const normalizedStatus = status.toLowerCase().replace(/\s+/g, '-');
+    
+    if (normalizedStatus === 'done') {
+      return "success"; // Green
+    } else if (normalizedStatus === 'in-progress' || normalizedStatus === 'blocked' || normalizedStatus === 'in-review') {
+      return "inprogress"; // Blue
+    } else if (normalizedStatus === 'to-do' || normalizedStatus === 'todo') {
+      return "default"; // Gray
+    }
+    
+    // Default fallback
+    return "default";
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={{
+        flex: 1,
+        minWidth: "320px",
+        maxWidth: "320px",
+        backgroundColor: isOver ? token("color.background.selected") : token("elevation.surface.sunken"),
+        display: "flex",
+        flexDirection: "column",
+        height: "fit-content",
+        border: `1px solid ${isOver ? token("color.border.selected") : token("color.border")}`,
+        borderRadius: "8px",
+        transition: "background-color 0.2s ease, border-color 0.2s ease",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: token("space.100"),
+          padding: token("space.200"),
+        }}
+      >
+        <span
+          style={{
+            fontSize: "12px",
+            fontWeight: 600,
+            color: token("color.text"),
+            textTransform: "uppercase",
+            letterSpacing: "0.5px",
+          }}
+        >
+          {title}
+        </span>
+        <Lozenge appearance={getStatusAppearance(status)}>{issues.length}</Lozenge>
+      </div>
+      <div
+        style={{
+          padding: `0 4px ${token("space.200")}`,
+          overflowY: "auto",
+          maxHeight: "calc(100vh - 320px)",
+        }}
+      >
+        {issues.length > 0 && (
+          <>
+            {issues.map((issue, index) => (
+              <IssueCard key={issue.id} issue={issue} index={parseInt(issue.id) - 1} onClick={onIssueClick} />
+            ))}
+          </>
+        )}
+
+        {isCreating ? (
+          <form ref={formRef} onSubmit={handleSubmit}>
+            <div
+              className="create-task-form"
+              style={{
+                backgroundColor: token("elevation.surface"),
+                border: `2px solid ${token("color.border.brand")}`,
+                borderRadius: token("border.radius"),
+                padding: token("space.200"),
+                marginTop: issues.length > 0 ? token("space.100") : "0",
+              }}
+            >
+              <div style={{ position: "relative" }}>
+                <div style={{ 
+                  border: "none",
+                  padding: 0,
+                }}>
+                  <Textfield
+                    placeholder="What needs to be done?"
+                    value={newTaskTitle}
+                    onChange={(e: React.ChangeEvent<HTMLInputElement>) => setNewTaskTitle(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+                <style>{`
+                  .create-task-form [data-ds--text-field--container],
+                  .create-task-form [data-ds--text-field--container]:hover,
+                  .create-task-form [data-ds--text-field--container]:focus-within {
+                    border: none !important;
+                    background: transparent !important;
+                    box-shadow: none !important;
+                  }
+                  .create-task-form input,
+                  .create-task-form input:hover,
+                  .create-task-form input:focus,
+                  .create-task-form input:active,
+                  .create-task-form input:focus-visible {
+                    border: none !important;
+                    background: transparent !important;
+                    outline: none !important;
+                    box-shadow: none !important;
+                  }
+                  .create-task-form input::before,
+                  .create-task-form input::after {
+                    border: none !important;
+                  }
+                `}</style>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: token("space.100"),
+                  marginTop: token("space.150"),
+                }}
+              >
+                <IconButton
+                  icon={CheckboxCheckedIcon}
+                  label="Status"
+                  appearance="subtle"
+                  spacing="compact"
+                />
+                <IconButton
+                  icon={ChevronDownIcon}
+                  label="More options"
+                  appearance="subtle"
+                  spacing="compact"
+                />
+                <IconButton
+                  icon={CalendarIcon}
+                  label="Due date"
+                  appearance="subtle"
+                  spacing="compact"
+                />
+                <IconButton
+                  icon={PersonIcon}
+                  label="Assign"
+                  appearance="subtle"
+                  spacing="compact"
+                />
+                <div style={{ flex: 1 }} />
+                <IconButton
+                  icon={ArrowRightIcon}
+                  label="Submit"
+                  appearance="primary"
+                  spacing="compact"
+                  type="submit"
+                />
+              </div>
+            </div>
+          </form>
+        ) : (
+          <button
+            onClick={handleCreateClick}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: token("space.075"),
+              backgroundColor: "transparent",
+              border: "none",
+              color: token("color.text.subtle"),
+              fontSize: "14px",
+              fontWeight: 500,
+              cursor: "pointer",
+              padding: token("space.100"),
+              marginTop: issues.length > 0 ? token("space.050") : "0",
+            }}
+          >
+            <AddIcon label="" size="small" />
+            Create
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function CreateFieldDrawer({ 
+  isOpen, 
+  onClose, 
+  onCreateColumn 
+}: { 
+  isOpen: boolean; 
+  onClose: () => void; 
+  onCreateColumn: (name: string, formula: string) => void;
+}) {
+  const [fieldType, setFieldType] = useState<any>(null);
+  const [fieldName, setFieldName] = useState("");
+  const [fieldDescription, setFieldDescription] = useState("");
+  const [formula, setFormula] = useState("");
+  const [selectedTab, setSelectedTab] = useState(0);
+  const [showFieldSelector, setShowFieldSelector] = useState(false);
+  const [fieldSearchText, setFieldSearchText] = useState("");
+  const [cursorPosition, setCursorPosition] = useState({ top: 0, left: 0 });
+  const [triggerStart, setTriggerStart] = useState(0);
+  const [selectedFieldIndex, setSelectedFieldIndex] = useState(0);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  const availableFields = [
+    { name: "Spend", description: "Actual cost of work", icon: DataNumberIcon },
+    { name: "Specialness", description: "Just how special it is", icon: DataNumberIcon },
+    { name: "Speed level", description: "How super duper fast it is", icon: DataNumberIcon },
+    { name: "Forecasted", description: "Predicted budget", icon: DataNumberIcon },
+  ];
+
+  const fieldTypeOptions = [
+    { label: "Text", value: "text" },
+    { label: "Short text", value: "shorttext" },
+    { label: "Paragraph", value: "paragraph" },
+    { label: "Date", value: "date" },
+    { label: "Number", value: "number" },
+    { label: "Formula", value: "formula" },
+    { label: "Timestamp", value: "timestamp" },
+    { label: "People", value: "people" },
+  ];
+
+  const handleCreate = () => {
+    console.log("Creating field:", { 
+      fieldType, 
+      fieldName, 
+      fieldDescription, 
+      formula,
+      isFormula: fieldType?.value === "formula",
+      hasName: !!fieldName,
+      hasFormula: !!formula
+    });
+
+    if (fieldType?.value === "formula" && fieldName && formula) {
+      console.log("Calling onCreateColumn with:", fieldName, formula);
+      onCreateColumn(fieldName, formula);
+    } else {
+      console.log("Conditions not met for formula creation");
+    }
+
+    setFieldName("");
+    setFieldDescription("");
+    setFormula("");
+    setFieldType(null);
+    onClose();
+  };
+
+  const getCursorCoordinates = (element: HTMLTextAreaElement, position: number) => {
+    const div = document.createElement('div');
+    const style = window.getComputedStyle(element);
+
+    div.style.position = 'absolute';
+    div.style.visibility = 'hidden';
+    div.style.whiteSpace = 'pre-wrap';
+    div.style.wordWrap = 'break-word';
+    div.style.font = style.font;
+    div.style.padding = style.padding;
+    div.style.border = style.border;
+    div.style.width = style.width;
+    div.style.lineHeight = style.lineHeight;
+
+    const textBeforeCursor = element.value.substring(0, position);
+    div.textContent = textBeforeCursor;
+
+    const span = document.createElement('span');
+    span.textContent = '|';
+    div.appendChild(span);
+
+    document.body.appendChild(div);
+
+    const coordinates = {
+      top: span.offsetTop,
+      left: span.offsetLeft,
+    };
+
+    document.body.removeChild(div);
+    return coordinates;
+  };
+
+  const handleFormulaChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const newValue = e.target.value;
+    const cursorPos = e.target.selectionStart;
+    setFormula(newValue);
+
+    const textBeforeCursor = newValue.substring(0, cursorPos);
+    const lastChars = textBeforeCursor.slice(-2);
+    const lastChar = textBeforeCursor.slice(-1);
+
+    const triggers = ['{s', '{S', 's', 'S'];
+    let matchedTrigger = '';
+    let startPos = cursorPos;
+
+    if (lastChars === '{s' || lastChars === '{S') {
+      matchedTrigger = lastChars.substring(1).toLowerCase();
+      startPos = cursorPos - 2;
+      setShowFieldSelector(true);
+      setFieldSearchText(matchedTrigger);
+      setTriggerStart(startPos);
+      setSelectedFieldIndex(0);
+
+      const coords = getCursorCoordinates(e.target, cursorPos);
+      setCursorPosition({ top: coords.top, left: coords.left });
+    } else if (lastChar === 's' || lastChar === 'S') {
+      const charBeforeS = textBeforeCursor.slice(-2, -1);
+      if (charBeforeS === '' || charBeforeS === ' ' || charBeforeS === '\n') {
+        matchedTrigger = lastChar.toLowerCase();
+        startPos = cursorPos - 1;
+        setShowFieldSelector(true);
+        setFieldSearchText(matchedTrigger);
+        setTriggerStart(startPos);
+        setSelectedFieldIndex(0);
+
+        const coords = getCursorCoordinates(e.target, cursorPos);
+        setCursorPosition({ top: coords.top, left: coords.left });
+      }
+    } else if (showFieldSelector) {
+      const textFromTrigger = newValue.substring(triggerStart, cursorPos);
+      const searchText = textFromTrigger.replace(/^{?/, '');
+
+      if (searchText && /^[a-zA-Z\s]*$/.test(searchText)) {
+        setFieldSearchText(searchText.toLowerCase());
+        setSelectedFieldIndex(0);
+        const coords = getCursorCoordinates(e.target, cursorPos);
+        setCursorPosition({ top: coords.top, left: coords.left });
+      } else {
+        setShowFieldSelector(false);
+      }
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (!showFieldSelector || filteredFields.length === 0) return;
+
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedFieldIndex((prev) => 
+        prev < filteredFields.length - 1 ? prev + 1 : prev
+      );
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedFieldIndex((prev) => (prev > 0 ? prev - 1 : prev));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      handleFieldSelect(filteredFields[selectedFieldIndex].name);
+    } else if (e.key === 'Escape') {
+      e.preventDefault();
+      setShowFieldSelector(false);
+    }
+  };
+
+  const handleFieldSelect = (fieldName: string) => {
+    if (!textareaRef.current) return;
+
+    const cursorPos = textareaRef.current.selectionStart;
+    const beforeTrigger = formula.substring(0, triggerStart);
+    const afterCursor = formula.substring(cursorPos);
+
+    const hasBrace = formula[triggerStart] === '{';
+    const newFormula = beforeTrigger + `{${fieldName}}` + afterCursor;
+
+    setFormula(newFormula);
+    setShowFieldSelector(false);
+    setFieldSearchText("");
+
+    setTimeout(() => {
+      if (textareaRef.current) {
+        const newCursorPos = triggerStart + fieldName.length + 2;
+        textareaRef.current.focus();
+        textareaRef.current.setSelectionRange(newCursorPos, newCursorPos);
+      }
+    }, 0);
+  };
+
+  const filteredFields = availableFields.filter(field =>
+    field.name.toLowerCase().includes(fieldSearchText)
+  );
+
+  const evaluateFormula = (formulaText: string) => {
+    try {
+      // Use a sample issue for formula evaluation
+      const sampleIssue = { 
+        id: '1', 
+        key: 'ISSUE-1', 
+        title: 'Sample', 
+        forecasted: 15000, 
+        spend: 10000, 
+        specialness: 8.5 
+      };
+
+      const fieldMapping: { [key: string]: number } = {
+        'Forecasted': sampleIssue.forecasted || 0,
+        'Spend': sampleIssue.spend || 0,
+        'Specialness': sampleIssue.specialness || 0,
+      };
+
+      let evaluatedFormula = formulaText;
+      const fieldRegex = /\{([^}]+)\}/g;
+      const matches = formulaText.match(fieldRegex);
+
+      if (!matches || matches.length === 0) return null;
+
+      matches.forEach(match => {
+        const fieldName = match.replace(/[{}]/g, '');
+        if (fieldMapping[fieldName] !== undefined) {
+          evaluatedFormula = evaluatedFormula.replace(match, String(fieldMapping[fieldName]));
+        } else {
+          throw new Error(`Unknown field: ${fieldName}`);
+        }
+      });
+
+      evaluatedFormula = evaluatedFormula.replace(/\s+/g, '');
+
+      if (!/^[\d+\-*/.()]+$/.test(evaluatedFormula)) {
+        return null;
+      }
+
+      const result = eval(evaluatedFormula);
+
+      return {
+        value: result,
+        issueKey: sampleIssue.key,
+      };
+    } catch (error) {
+      return null;
+    }
+  };
+
+  const formulaPreview = evaluateFormula(formula);
+
+  if (!isOpen) return null;
+
+  return (
+    <div
+      style={{
+        position: "fixed",
+        top: "48px",
+        right: 0,
+        width: "440px",
+        minWidth: "420px",
+        height: "calc(100vh - 48px)",
+        backgroundColor: token("elevation.surface"),
+        borderLeft: `1px solid ${token("color.border")}`,
+        zIndex: 500,
+        display: "flex",
+        flexDirection: "column",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: token("space.200"),
+          borderBottom: `1px solid ${token("color.border")}`,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.100") }}>
+          <span style={{ 
+            fontSize: "20px",
+            fontWeight: 500,
+            color: token("color.text"),
+          }}>
+            Create field
+          </span>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.050") }}>
+          <IconButton
+            icon={CrossIcon}
+            label="Close"
+            appearance="subtle"
+            onClick={onClose}
+          />
+        </div>
+      </div>
+
+      <div
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          padding: token("space.300"),
+        }}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: token("space.200") }}>
+          <p
+            style={{
+              fontSize: "12px",
+              color: token("color.text.subtle"),
+              margin: 0,
+            }}
+          >
+            Required fields are marked with an asterisk*
+          </p>
+
+          <div>
+            <Label htmlFor="field-type">Field type*</Label>
+            <Select
+              inputId="field-type"
+              options={fieldTypeOptions}
+              value={fieldType}
+              onChange={setFieldType}
+              placeholder="Select field type"
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="field-name">Field name*</Label>
+            <Textfield
+              id="field-name"
+              value={fieldName}
+              onChange={(e) => setFieldName((e.target as HTMLInputElement).value)}
+            />
+          </div>
+
+          <div>
+            <Label htmlFor="field-description">Field description</Label>
+            <Textfield
+              id="field-description"
+              value={fieldDescription}
+              onChange={(e) => setFieldDescription((e.target as HTMLInputElement).value)}
+            />
+          </div>
+
+          {fieldType?.value === "formula" && (
+            <div>
+              <Tabs
+                onChange={(index) => setSelectedTab(index)}
+                selected={selectedTab}
+                id="formula-tabs"
+              >
+                <TabList>
+                  <Tab>Formula</Tab>
+                  <Tab>Format</Tab>
+                </TabList>
+              </Tabs>
+
+              <div style={{ marginTop: token("space.200") }}>
+                {selectedTab === 0 && (
+                  <div style={{ position: "relative" }}>
+                    <div style={{ position: "relative" }}>
+                      <TextArea
+                        ref={textareaRef}
+                        id="formula-input"
+                        value={formula}
+                        onChange={handleFormulaChange}
+                        onKeyDown={handleKeyDown}
+                        placeholder="[Amount] * [Price]"
+                        minimumRows={3}
+                      />
+
+                      {formulaPreview && (
+                        <div
+                          style={{
+                            position: "absolute",
+                            bottom: "8px",
+                            left: "8px",
+                            right: "8px",
+                            padding: `${token("space.050")} ${token("space.100")}`,
+                            backgroundColor: token("color.background.neutral.subtle"),
+                            borderRadius: "3px",
+                            fontSize: "12px",
+                            color: token("color.text.subtle"),
+                            pointerEvents: "none",
+                          }}
+                        >
+                          Preview: <span style={{ fontWeight: 600, color: token("color.text") }}>
+                            {formulaPreview.value.toLocaleString()}
+                          </span> from <span style={{ color: token("color.text") }}>{formulaPreview.issueKey}</span>
+                        </div>
+                      )}
+                    </div>
+
+                    {showFieldSelector && filteredFields.length > 0 && (
+                      <div
+                        style={{
+                          position: "absolute",
+                          top: `${cursorPosition.top + 24}px`,
+                          left: `${cursorPosition.left}px`,
+                          zIndex: 1000,
+                          backgroundColor: token("elevation.surface.overlay"),
+                          borderRadius: "3px",
+                          boxShadow: token("elevation.shadow.overlay"),
+                          minWidth: "280px",
+                          maxWidth: "320px",
+                          padding: token("space.050"),
+                        }}
+                      >
+                        {filteredFields.map((field, index) => {
+                          const FieldIcon = field.icon;
+                          const isSelected = index === selectedFieldIndex;
+                          return (
+                            <div
+                              key={index}
+                              onClick={() => handleFieldSelect(field.name)}
+                              onMouseEnter={() => setSelectedFieldIndex(index)}
+                              style={{
+                                display: "flex",
+                                alignItems: "flex-start",
+                                gap: token("space.100"),
+                                padding: `${token("space.100")} ${token("space.150")}`,
+                                cursor: "pointer",
+                                borderRadius: "3px",
+                                backgroundColor: isSelected 
+                                  ? token("color.background.selected") 
+                                  : "transparent",
+                              }}
+                            >
+                              <div style={{ marginTop: "2px" }}>
+                                <FieldIcon label="" LEGACY_size="small" />
+                              </div>
+                              <div style={{ flex: 1 }}>
+                                <div
+                                  style={{
+                                    fontSize: "14px",
+                                    fontWeight: 500,
+                                    color: token("color.text"),
+                                    marginBottom: "2px",
+                                  }}
+                                >
+                                  {field.name}
+                                </div>
+                                <div
+                                  style={{
+                                    fontSize: "12px",
+                                    color: token("color.text.subtlest"),
+                                  }}
+                                >
+                                  {field.description}
+                                </div>
+                              </div>
+                            </div>
+                          );
+                        })}
+                        <div
+                          style={{
+                            borderTop: `1px solid ${token("color.border")}`,
+                            marginTop: token("space.050"),
+                            paddingTop: token("space.050"),
+                          }}
+                        >
+                          <div
+                            style={{
+                              padding: `${token("space.100")} ${token("space.150")}`,
+                              cursor: "pointer",
+                              borderRadius: "3px",
+                            }}
+                            onMouseEnter={(e) => {
+                              e.currentTarget.style.backgroundColor = token("color.background.neutral.hovered");
+                            }}
+                            onMouseLeave={(e) => {
+                              e.currentTarget.style.backgroundColor = "transparent";
+                            }}
+                          >
+                            <div
+                              style={{
+                                fontSize: "12px",
+                                color: token("color.link"),
+                                display: "flex",
+                                alignItems: "center",
+                                gap: token("space.050"),
+                              }}
+                            >
+                              View all supported functions and fields
+                              <LinkExternalIcon label="" LEGACY_size="small" />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    <div style={{ 
+                      marginTop: token("space.100"),
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between"
+                    }}>
+                      <Button
+                        appearance="default"
+                        onClick={() => {
+                          console.log("Generate formula clicked");
+                        }}
+                        iconBefore={AtlassianIntelligenceIcon}
+                      >
+                        Generate formula
+                      </Button>
+                      <IconButton
+                        icon={QuestionCircleIcon}
+                        label="Help"
+                        appearance="subtle"
+                        onClick={() => {
+                          console.log("Help clicked");
+                        }}
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {selectedTab === 1 && (
+                  <div style={{ padding: token("space.200"), color: token("color.text.subtle") }}>
+                    Format options will be available here
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-end",
+          gap: token("space.100"),
+          padding: `${token("space.200")} ${token("space.300")}`,
+          borderTop: `1px solid ${token("color.border")}`,
+        }}
+      >
+        <Button appearance="subtle" onClick={onClose}>
+          Cancel
+        </Button>
+        <Button appearance="primary" onClick={handleCreate}>
+          Create field
+        </Button>
+      </div>
+    </div>
+  );
+}
+    
+    // Apply filters
+    if (filters?.assignee && filters.assignee.length > 0) {
+      filtered = filtered.filter(item => 
+        item.assignee?.name && filters.assignee!.includes(item.assignee.name)
+      );
+    }
+    if (filters?.status && filters.status.length > 0) {
+      filtered = filtered.filter(item => filters.status!.includes(item.status));
+    }
+    if (filters?.type && filters.type.length > 0) {
+      filtered = filtered.filter(item => filters.type!.includes(item.type));
+    }
+    if (filters?.priority && filters.priority.length > 0) {
+      filtered = filtered.filter(item => filters.priority!.includes(item.priority));
+    }
+    if (filters?.labels && filters.labels.length > 0) {
+      filtered = filtered.filter(item => 
+        item.labels.some(label => filters.labels!.includes(label))
+      );
+    }
+    
+    // Apply search filter
+    if (searchValue) {
+      const searchLower = searchValue.toLowerCase();
+      filtered = filtered.filter(item =>
+        item.key.toLowerCase().includes(searchLower) ||
+        item.title.toLowerCase().includes(searchLower)
+      );
+    }
+    
+    // Apply hideDoneItems filter
+    if (hideDoneItems) {
+      filtered = filtered.filter(item => item.status !== 'done');
+    }
+    
+    return filtered;
+  }, [workItems, filters, searchValue, hideDoneItems]);
+  
+  // Get today's date without time for comparison
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const generateCalendarDates = (date: Date) => {
+    const year = date.getFullYear();
+    const month = date.getMonth();
+
+    const firstDay = new Date(year, month, 1);
+    const lastDay = new Date(year, month + 1, 0);
+
+    const firstDayOfWeek = firstDay.getDay();
+    const daysInMonth = lastDay.getDate();
+
+    const startDay = firstDayOfWeek === 0 ? 6 : firstDayOfWeek - 1;
+    const daysPerWeek = showWeekends ? 7 : 5;
+
+    const weeks: number[][] = [];
+    let currentWeek: number[] = [];
+
+    const prevMonthLastDay = new Date(year, month, 0).getDate();
+
+    if (showWeekends) {
+      for (let i = startDay - 1; i >= 0; i--) {
+        currentWeek.push(prevMonthLastDay - i);
+      }
+    } else {
+      const adjustedStart = startDay > 4 ? 0 : startDay;
+      for (let i = adjustedStart - 1; i >= 0; i--) {
+        currentWeek.push(prevMonthLastDay - i);
+      }
+    }
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const currentDayOfWeek = new Date(year, month, day).getDay();
+      const isWeekend = currentDayOfWeek === 0 || currentDayOfWeek === 6;
+
+      if (!showWeekends && isWeekend) {
+        continue;
+      }
+
+      currentWeek.push(day);
+
+      if (currentWeek.length === daysPerWeek) {
+        weeks.push(currentWeek);
+        currentWeek = [];
+      }
+    }
+
+    if (currentWeek.length > 0) {
+      let nextMonthDay = 1;
+      while (currentWeek.length < daysPerWeek) {
+        if (!showWeekends) {
+          const testDate = new Date(year, month + 1, nextMonthDay);
+          const dayOfWeek = testDate.getDay();
+          if (dayOfWeek === 0 || dayOfWeek === 6) {
+            nextMonthDay++;
+            continue;
+          }
+        }
+        currentWeek.push(nextMonthDay++);
+      }
+      weeks.push(currentWeek);
+    }
+
+    return weeks;
+  };
+
+  // Group work items by due date
+  const getWorkItemsByDate = (dateString: string): WorkItem[] => {
+    return filteredWorkItems.filter(item => {
+      if (!item.dueDate) return false;
+      const dueDate = new Date(item.dueDate);
+      const dueDateStr = `${dueDate.getFullYear()}-${String(dueDate.getMonth() + 1).padStart(2, '0')}-${String(dueDate.getDate()).padStart(2, '0')}`;
+      return dueDateStr === dateString;
+    });
+  };
+  
+  // Check if a work item is overdue
+  const isOverdue = (item: WorkItem): boolean => {
+    if (!item.dueDate || item.status === 'done') return false;
+    const dueDate = new Date(item.dueDate);
+    dueDate.setHours(0, 0, 0, 0);
+    return dueDate < today;
+  };
+
+  const calendarDates = generateCalendarDates(currentDate);
+  const isCurrentMonth = today.getMonth() === currentDate.getMonth() && 
+                         today.getFullYear() === currentDate.getFullYear();
+  const todayDate = isCurrentMonth ? today.getDate() : -1;
+
+  const renderCalendarContent = () => {
+    if (viewMode === "Day") {
+      return (
+        <div style={{ 
+          paddingTop: token("space.200"),
+          paddingLeft: token("space.300"),
+          paddingRight: token("space.300"),
+          paddingBottom: token("space.300"),
+          flex: 1,
+          overflow: "auto",
+        }}>
+          <div style={{
+            border: `1px solid ${token("color.border")}`,
+            borderRadius: "8px",
+            overflow: "hidden",
+          }}>
+            <div style={{
+              padding: token("space.200"),
+              borderBottom: `1px solid ${token("color.border")}`,
+              backgroundColor: token("elevation.surface"),
+              fontWeight: 500,
+              fontSize: "16px",
+            }}>
+              {currentDate.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+            </div>
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: "80px 1fr",
+            }}>
+              {Array.from({ length: 24 }, (_, hour) => (
+                <div key={hour} style={{ display: "contents" }}>
+                  <div style={{
+                    padding: token("space.100"),
+                    borderBottom: hour < 23 ? `1px solid ${token("color.border")}` : "none",
+                    borderRight: `1px solid ${token("color.border")}`,
+                    backgroundColor: token("elevation.surface"),
+                    fontSize: "12px",
+                    color: token("color.text.subtle"),
+                    textAlign: "right",
+                  }}>
+                    {hour === 0 ? '12 AM' : hour < 12 ? `${hour} AM` : hour === 12 ? '12 PM' : `${hour - 12} PM`}
+                  </div>
+                  <div style={{
+                    minHeight: "60px",
+                    borderBottom: hour < 23 ? `1px solid ${token("color.border")}` : "none",
+                    backgroundColor: token("elevation.surface"),
+                  }} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (viewMode === "Week") {
+      const startOfWeek = new Date(currentDate);
+      const day = startOfWeek.getDay();
+      const diff = startOfWeek.getDate() - day + (day === 0 ? -6 : 1);
+      startOfWeek.setDate(diff);
+
+      const allWeekDays = Array.from({ length: 7 }, (_, i) => {
+        const date = new Date(startOfWeek);
+        date.setDate(startOfWeek.getDate() + i);
+        return date;
+      });
+
+      const weekDays = showWeekends 
+        ? allWeekDays 
+        : allWeekDays.filter(date => {
+            const dayOfWeek = date.getDay();
+            return dayOfWeek !== 0 && dayOfWeek !== 6;
+          });
+
+      const today = new Date();
+      const numColumns = showWeekends ? 7 : 5;
+
+      return (
+        <div style={{ 
+          paddingTop: token("space.200"),
+          paddingLeft: token("space.300"),
+          paddingRight: token("space.300"),
+          paddingBottom: token("space.300"),
+          flex: 1,
+          overflow: "auto",
+        }}>
+          <div style={{
+            border: `1px solid ${token("color.border")}`,
+            borderRadius: "8px",
+            overflow: "hidden",
+          }}>
+            <div style={{
+              display: "grid",
+              gridTemplateColumns: `80px repeat(${numColumns}, 1fr)`,
+            }}>
+              <div style={{
+                padding: token("space.100"),
+                borderBottom: `1px solid ${token("color.border")}`,
+                borderRight: `1px solid ${token("color.border")}`,
+                backgroundColor: token("elevation.surface"),
+              }} />
+              {weekDays.map((date, index) => {
+                const isToday = date.getDate() === today.getDate() && 
+                               date.getMonth() === today.getMonth() && 
+                               date.getFullYear() === today.getFullYear();
+                const dayOfWeek = date.getDay();
+                const dayLabel = daysOfWeek[dayOfWeek === 0 ? 6 : dayOfWeek - 1];
+                return (
+                  <div
+                    key={index}
+                    style={{
+                      padding: token("space.100"),
+                      borderBottom: `1px solid ${token("color.border")}`,
+                      borderRight: index < weekDays.length - 1 ? `1px solid ${token("color.border")}` : "none",
+                      backgroundColor: token("elevation.surface"),
+                      textAlign: "center",
+                    }}
+                  >
+                    <div style={{ fontSize: "12px", color: token("color.text.subtle") }}>
+                      {dayLabel}
+                    </div>
+                    <div style={{
+                      display: "inline-block",
+                      marginTop: token("space.050"),
+                      padding: `${token("space.050")} ${token("space.100")}`,
+                      borderRadius: "3px",
+                      backgroundColor: isToday ? token("color.background.selected.bold") : "transparent",
+                      color: isToday ? token("color.text.inverse") : token("color.text"),
+                      fontSize: "14px",
+                      fontWeight: isToday ? 600 : 500,
+                    }}>
+                      {date.getDate()}
+                    </div>
+                  </div>
+                );
+              })}
+              {Array.from({ length: 24 }, (_, hour) => (
+                <div key={hour} style={{ display: "contents" }}>
+                  <div style={{
+                    padding: token("space.100"),
+                    borderBottom: hour < 23 ? `1px solid ${token("color.border")}` : "none",
+                    borderRight: `1px solid ${token("color.border")}`,
+                    backgroundColor: token("elevation.surface"),
+                    fontSize: "12px",
+                    color: token("color.text.subtle"),
+                    textAlign: "right",
+                  }}>
+                    {hour === 0 ? '12 AM' : hour < 12 ? `${hour} AM` : hour === 12 ? '12 PM' : `${hour - 12} PM`}
+                  </div>
+                  {weekDays.map((_, dayIndex) => (
+                    <div
+                      key={dayIndex}
+                      style={{
+                        minHeight: "60px",
+                        borderBottom: hour < 23 ? `1px solid ${token("color.border")}` : "none",
+                        borderRight: dayIndex < weekDays.length - 1 ? `1px solid ${token("color.border")}` : "none",
+                        backgroundColor: token("elevation.surface"),
+                      }}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    const gridColumns = showWeekends ? 7 : 5;
+
+    return (
+      <div style={{ 
+        paddingTop: token("space.200"),
+        paddingLeft: token("space.300"),
+        paddingRight: token("space.300"),
+        paddingBottom: token("space.300"),
+        flex: 1,
+        overflow: "auto",
+      }}>
+        <div style={{
+          display: "grid",
+          gridTemplateColumns: `repeat(${gridColumns}, 1fr)`,
+          border: `1px solid ${token("color.border")}`,
+          borderRadius: "8px",
+          overflow: "hidden",
+        }}>
+          {daysOfWeek.map((day, index) => (
+            <div
+              key={day}
+              style={{
+                padding: token("space.100"),
+                borderRight: index < daysOfWeek.length - 1 ? `1px solid ${token("color.border")}` : "none",
+                borderBottom: `1px solid ${token("color.border")}`,
+                backgroundColor: token("elevation.surface"),
+                fontWeight: 500,
+                fontSize: "12px",
+                color: token("color.text.subtle"),
+                textAlign: "center",
+              }}
+            >
+              {day}
+            </div>
+          ))}
+          {calendarDates.map((week, weekIndex) =>
+            week.map((date, dayIndex) => {
+              const isToday = date === todayDate;
+              const year = currentDate.getFullYear();
+              const month = currentDate.getMonth();
+              const dateString = `${year}-${String(month + 1).padStart(2, '0')}-${String(date).padStart(2, '0')}`;
+              const dayWorkItems = getWorkItemsByDate(dateString);
+              
+              return (
+                <div
+                  key={`${weekIndex}-${dayIndex}`}
+                  style={{
+                    padding: token("space.100"),
+                    borderRight: dayIndex < week.length - 1 ? `1px solid ${token("color.border")}` : "none",
+                    borderBottom: weekIndex < calendarDates.length - 1 ? `1px solid ${token("color.border")}` : "none",
+                    minHeight: "120px",
+                    backgroundColor: token("elevation.surface"),
+                    position: "relative",
+                    overflow: "auto",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "inline-block",
+                      padding: `${token("space.050")} ${token("space.100")}`,
+                      borderRadius: "3px",
+                      backgroundColor: isToday ? token("color.background.selected.bold") : "transparent",
+                      color: isToday ? token("color.text.inverse") : token("color.text"),
+                      fontSize: "14px",
+                      fontWeight: isToday ? 600 : 400,
+                      marginBottom: token("space.100"),
+                    }}
+                  >
+                    {date}
+                  </div>
+                  
+                  {/* Display work items for this date */}
+                  <div style={{ display: "flex", flexDirection: "column", gap: token("space.050") }}>
+                    {dayWorkItems.map((item, index) => {
+                      const overdue = isOverdue(item);
+                      return (
+                        <div
+                          key={item.key}
+                          onClick={() => onIssueClick?.({ 
+                            id: item.id,
+                            key: item.key,
+                            title: item.title,
+                            type: item.type,
+                            status: item.status,
+                            priority: item.priority,
+                            assignee: item.assignee?.name || "",
+                            reporter: item.reporter?.name || "",
+                            labels: item.labels,
+                            description: item.description,
+                            created: item.createdAt,
+                            updated: item.updatedAt
+                          } as Issue)}
+                          style={{
+                            padding: `${token("space.050")} ${token("space.075")}`,
+                            borderRadius: "3px",
+                            backgroundColor: overdue 
+                              ? token("color.background.danger") 
+                              : token("color.background.neutral"),
+                            color: overdue 
+                              ? token("color.text.danger") 
+                              : token("color.text"),
+                            fontSize: "12px",
+                            cursor: "pointer",
+                            transition: "all 0.2s ease",
+                            border: `1px solid ${overdue ? token("color.border.danger") : token("color.border")}`,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                          onMouseEnter={(e) => {
+                            e.currentTarget.style.opacity = "0.8";
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.style.opacity = "1";
+                          }}
+                        >
+                          <span style={{ fontWeight: 500 }}>{item.key}</span> {item.title}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", height: "100%" }}>
+      <ViewControlBar
+        searchPlaceholder="Search work"
+        onSearchChange={setSearchValue}
+        onFiltersChange={onFiltersChange}
+        currentFilters={filters}
+        showCalendarControls={true}
+        currentDate={currentDate}
+        onMonthChange={setCurrentDate}
+        calendarViewMode={viewMode}
+        onCalendarViewModeChange={setViewMode}
+        showViewSettings={true}
+        onViewSettingsClick={() => {}}
+      />
+      {renderCalendarContent()}
+    </div>
+  );
+}
+
+function TimelineView({ 
+  onIssueClick, 
+  workItems = [], 
+  filters, 
+  onFiltersChange 
+}: { 
+  onIssueClick?: (issue: Issue) => void; 
+  workItems?: WorkItem[];
+  filters?: FilterState;
+  onFiltersChange?: (filters: FilterState) => void;
+}) {
+  const [searchValue, setSearchValue] = useState("");
+  const [isMenuCollapsed, setIsMenuCollapsed] = useState(false);
+  const [timelineView, setTimelineView] = useState<'days' | 'weeks' | 'months' | 'quarters'>('months');
+  const [isViewSettingsOpen, setIsViewSettingsOpen] = useState(false);
+  const [groupBy, setGroupBy] = useState("Status");
+  const leftPanelRef = useRef<HTMLDivElement>(null);
+  const rightPanelRef = useRef<HTMLDivElement>(null);
+  const isSyncingScroll = useRef(false);
+  
+  // Get current date and calculate timeline range
+  const today = new Date();
+  const currentMonth = today.getMonth();
+  const currentYear = today.getFullYear();
+  const currentQuarter = Math.floor(currentMonth / 3);
+  
+  // Calculate timeline periods based on view mode
+  const getTimelinePeriods = () => {
+    const periods = [];
+    let periodNames = [];
+    let timelineStart: Date;
+    let timelineEnd: Date;
+    let periodWidth = 200;
+    let currentPeriodIndex = 0;
+    
+    if (timelineView === 'weeks') {
+      // Show 12 weeks: 6 weeks before and 6 weeks after
+      const currentWeek = new Date(today);
+      currentWeek.setDate(today.getDate() - today.getDay()); // Start of current week
+      
+      for (let i = -6; i <= 6; i++) {
+        const weekStart = new Date(currentWeek);
+        weekStart.setDate(currentWeek.getDate() + (i * 7));
+        periods.push(weekStart);
+        periodNames.push(`Week of ${weekStart.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`);
+      }
+      
+      timelineStart = periods[0];
+      timelineEnd = new Date(periods[periods.length - 1]);
+      timelineEnd.setDate(timelineEnd.getDate() + 6); // End of last week
+      periodWidth = 150;
+      currentPeriodIndex = 6;
+      
+    } else if (timelineView === 'quarters') {
+      // Show 8 quarters: 4 quarters before and 4 quarters after
+      for (let i = -4; i <= 4; i++) {
+        const quarterYear = currentYear + Math.floor((currentQuarter + i) / 4);
+        const quarterNum = ((currentQuarter + i) % 4 + 4) % 4;
+        const quarterStart = new Date(quarterYear, quarterNum * 3, 1);
+        periods.push(quarterStart);
+        periodNames.push(`Q${quarterNum + 1} ${quarterYear}`);
+      }
+      
+      timelineStart = periods[0];
+      timelineEnd = new Date(periods[periods.length - 1].getFullYear(), 
+                             periods[periods.length - 1].getMonth() + 3, 0);
+      periodWidth = 250;
+      currentPeriodIndex = 4;
+      
+    } else {
+      // Default to months: 12 months total (6 before, 6 after)
+      for (let i = -6; i <= 6; i++) {
+        periods.push(new Date(currentYear, currentMonth + i, 1));
+        periodNames.push(new Date(currentYear, currentMonth + i, 1)
+          .toLocaleDateString('en-US', { month: 'long', year: 'numeric' }));
+      }
+      
+      timelineStart = periods[0];
+      timelineEnd = new Date(currentYear, currentMonth + 7, 0);
+      periodWidth = 180;
+      currentPeriodIndex = 6;
+    }
+    
+    const timelineDuration = timelineEnd.getTime() - timelineStart.getTime();
+    const timelineWidth = Math.max(periods.length * periodWidth, 2000);
+    
+    return {
+      periods,
+      periodNames,
+      timelineStart,
+      timelineEnd,
+      timelineDuration,
+      timelineWidth,
+      periodWidth,
+      currentPeriodIndex
+    };
+  };
+  
+  const {
+    periods,
+    periodNames,
+    timelineStart,
+    timelineEnd,
+    timelineDuration,
+    timelineWidth,
+    periodWidth,
+    currentPeriodIndex
+  } = getTimelinePeriods();
+  
+  // Helper function to calculate position and width for a work item
+  const calculateTimelineBar = (startDateStr: string | undefined, dueDateStr: string | undefined) => {
+    if (!startDateStr && !dueDateStr) return null;
+    
+    // Parse dates
+    const startDate = startDateStr ? new Date(startDateStr) : null;
+    const endDate = dueDateStr ? new Date(dueDateStr) : null;
+    
+    // If only one date is available, create a 7-day bar
+    const barStart = startDate || (endDate ? new Date(endDate.getTime() - 7 * 24 * 60 * 60 * 1000) : null);
+    const barEnd = endDate || (startDate ? new Date(startDate.getTime() + 7 * 24 * 60 * 60 * 1000) : null);
+    
+    if (!barStart || !barEnd) return null;
+    
+    // Calculate position as percentage
+    const startOffset = Math.max(0, barStart.getTime() - timelineStart.getTime());
+    const endOffset = Math.min(timelineDuration, barEnd.getTime() - timelineStart.getTime());
+    
+    const left = (startOffset / timelineDuration) * 100;
+    const width = ((endOffset - startOffset) / timelineDuration) * 100;
+    
+    // Don't show bars that are completely outside the timeline
+    if (left > 100 || (left + width) < 0) return null;
+    
+    return {
+      left: `${Math.max(0, left)}%`,
+      width: `${Math.min(100 - Math.max(0, left), width)}%`
+    };
+  };
+  
+  // Helper function to get status color
+  const getStatusColor = (status: string): string => {
+    const normalizedStatus = status.toLowerCase().replace(/\s+/g, '-');
+    
+    if (normalizedStatus === 'done') {
+      return token("color.background.success"); // Green
+    } else if (normalizedStatus === 'in-progress' || normalizedStatus === 'in-review') {
+      return token("color.background.information"); // Blue
+    } else if (normalizedStatus === 'blocked') {
+      return token("color.background.danger"); // Red
+    } else if (normalizedStatus === 'to-do' || normalizedStatus === 'todo') {
+      return token("color.background.neutral"); // Gray
+    }
+    
+    return token("color.background.neutral");
+  };
+  
+  // Apply filters to work items
+  const filteredWorkItems = useMemo(() => {
+    let filtered = workItems;
+    
+    // Apply filters
+    if (filters?.assignee && filters.assignee.length > 0) {
+      filtered = filtered.filter(item => 
+        item.assignee?.name && filters.assignee!.includes(item.assignee.name)
+      );
+    }
+    if (filters?.status && filters.status.length > 0) {
+      filtered = filtered.filter(item => filters.status!.includes(item.status));
+    }
+    if (filters?.type && filters.type.length > 0) {
+      filtered = filtered.filter(item => filters.type!.includes(item.type));
+    }
+    if (filters?.priority && filters.priority.length > 0) {
+      filtered = filtered.filter(item => filters.priority!.includes(item.priority));
+    }
+    if (filters?.labels && filters.labels.length > 0) {
+      filtered = filtered.filter(item => 
+        item.labels.some(label => filters.labels!.includes(label))
+      );
+    }
+    
+    // Apply search filter
+    if (searchValue) {
+      const searchLower = searchValue.toLowerCase();
+      filtered = filtered.filter(item =>
+        item.key.toLowerCase().includes(searchLower) ||
+        item.title.toLowerCase().includes(searchLower)
+      );
+    }
+    
+    return filtered;
+  }, [workItems, filters, searchValue]);
+
+  // Convert filtered WorkItems to Issues format with timeline data
+  const issues: Issue[] = filteredWorkItems.map((item: WorkItem) => ({
+    id: item.id,
+    key: item.key,
+    title: item.title,
+    status: item.status === 'todo' ? 'To Do' : 
+            item.status === 'in-progress' ? 'In Progress' : 
+            item.status === 'review' ? 'In Review' : 
+            item.status === 'done' ? 'Done' : 'Blocked',
+    assignee: item.assignee?.name || 'Unassigned',
+    description: item.description || '',
+    startDate: item.createdAt ? new Date(item.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '',
+    dueDate: item.dueDate ? new Date(item.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '',
+    spend: Math.floor(Math.random() * 10000),
+    specialness: Math.random() * 10,
+    forecasted: Math.floor(Math.random() * 15000),
+    comments: [],
+    // Store raw dates for timeline calculations
+    createdAt: item.createdAt,
+    dueDateRaw: item.dueDate
+  }));
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchValue(e.target.value);
+  };
+  
+  // Sync vertical scrolling from left panel to right panel
+  const handleLeftScroll = useCallback(() => {
+    if (!isSyncingScroll.current && leftPanelRef.current && rightPanelRef.current) {
+      isSyncingScroll.current = true;
+      rightPanelRef.current.scrollTop = leftPanelRef.current.scrollTop;
+      isSyncingScroll.current = false;
+    }
+  }, []);
+  
+  // Sync vertical scrolling from right panel to left panel, and horizontal scroll with header
+  const handleRightScroll = useCallback(() => {
+    if (rightPanelRef.current) {
+      // Sync vertical scroll with left panel
+      if (!isSyncingScroll.current && leftPanelRef.current) {
+        isSyncingScroll.current = true;
+        leftPanelRef.current.scrollTop = rightPanelRef.current.scrollTop;
+        isSyncingScroll.current = false;
+      }
+      
+      // Sync horizontal scroll with header
+      const header = document.getElementById('timeline-header');
+      if (header) {
+        header.style.marginLeft = `-${rightPanelRef.current.scrollLeft}px`;
+      }
+    }
+  }, []);
+  
+  // Scroll to show one unit back from today when the timeline loads or view changes
+  useEffect(() => {
+    const scrollToInitialPosition = () => {
+      const todayOffset = ((today.getTime() - timelineStart.getTime()) / timelineDuration) * 100;
+      const timelineContainer = rightPanelRef.current;
+      if (timelineContainer && todayOffset >= 0 && todayOffset <= 100) {
+        // Calculate scroll position based on timeline width
+        const todayPosition = (timelineWidth * todayOffset) / 100;
+        
+        // Calculate how much to show before today (one period width)
+        const scrollOffset = periodWidth;
+        
+        // Position the view to show one unit back from today
+        setTimeout(() => {
+          timelineContainer.scrollTo({ 
+            left: todayPosition - scrollOffset, 
+            top: 0
+          });
+        }, 100); // Small delay to ensure the DOM is ready
+      }
+    };
+    
+    scrollToInitialPosition();
+  }, [timelineView, timelineStart, timelineEnd, timelineDuration, timelineWidth, periodWidth]); // Re-run when timeline view changes
+
+
+  return (
+    <div style={{ display: "flex", height: "100%", width: "100%" }}>
+      <div style={{ display: "flex", flexDirection: "column", flex: 1, minWidth: 0 }}>
+        <ViewControlBar
+          searchPlaceholder="Search work"
+          onSearchChange={setSearchValue}
+          onFiltersChange={onFiltersChange}
+          currentFilters={filters}
+          showGroup={true}
+          groupByLabel={groupBy}
+          onGroupByChange={setGroupBy}
+          showViewSettings={true}
+          onViewSettingsClick={() => setIsViewSettingsOpen(!isViewSettingsOpen)}
+          isViewSettingsOpen={isViewSettingsOpen}
+          showMoreActions={true}
+        />
+      <div style={{ 
+        display: "flex", 
+        height: "100%", 
+        overflow: "hidden",
+        marginTop: token("space.200"),
+        marginLeft: token("space.300"),
+        marginRight: token("space.300"),
+        marginBottom: token("space.300"),
+        border: `1px solid ${token("color.border")}`,
+        borderRadius: "8px",
+      }}>
+        <div style={{
+          width: "350px",
+          borderRight: `1px solid ${token("color.border")}`,
+          display: "flex",
+          flexDirection: "column",
+        }}>
+          <div style={{
+            padding: token("space.200"),
+            borderBottom: `1px solid ${token("color.border")}`,
+            fontWeight: 600,
+            fontSize: "14px",
+          }}>
+            Work
+          </div>
+          <div 
+            style={{ 
+              flex: 1, 
+              overflowY: "hidden", // Hide vertical scrollbar
+              overflowX: "hidden", // Hide horizontal scrollbar
+              position: "relative"
+            }}
+          >
+            <div 
+              ref={leftPanelRef}
+              style={{
+                height: "100%",
+                overflowY: "scroll", // Enable scrolling but hide scrollbar with parent overflow hidden
+                overflowX: "hidden",
+                marginRight: "-20px", // Push scrollbar out of view
+                paddingRight: "20px", // Add padding to compensate
+              }}
+              onScroll={handleLeftScroll}
+            >
+              {issues.map((issue, index) => (
+                <div
+                  key={issue.id}
+                  style={{
+                    height: "36px", // Fixed height to match timeline rows
+                    padding: `0 ${token("space.200")}`,
+                    borderBottom: `1px solid ${token("color.border")}`,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: token("space.100"),
+                    fontSize: "14px",
+                    cursor: "pointer",
+                  }}
+                  onClick={() => onIssueClick?.(issue)}
+                >
+                  <CheckboxCheckedIcon label="" size="small" color={token("color.icon.information")} />
+                  <span style={{ 
+                    color: token("color.link"), 
+                    fontWeight: 500,
+                    minWidth: "50px", // Fixed width for key column
+                    display: "inline-block"
+                  }}>{issue.key}</span>
+                  <span style={{ 
+                    color: token("color.text"), 
+                    flex: 1, 
+                    overflow: "hidden", 
+                    textOverflow: "ellipsis", 
+                    whiteSpace: "nowrap" 
+                  }}>{issue.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{
+            padding: token("space.200"),
+            borderTop: `1px solid ${token("color.border")}`,
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+          }}>
+            <button style={{
+              border: "none",
+              background: "none",
+              color: token("color.text"),
+              cursor: "pointer",
+              display: "flex",
+              alignItems: "center",
+              gap: token("space.050"),
+              fontSize: "14px",
+              padding: 0,
+            }}>
+              <AddIcon label="" size="small" />
+              Create
+            </button>
+            <span style={{ fontSize: "12px", color: token("color.text.subtle") }}>
+              {issues.length} of {issues.length}
+            </span>
+          </div>
+        </div>
+        <div style={{ flex: 1, display: "flex", flexDirection: "column", position: "relative", overflow: "hidden" }}>
+          {/* Month headers - outside scrollable area */}
+          <div style={{
+            overflowX: "hidden",
+            borderBottom: `1px solid ${token("color.border")}`,
+            backgroundColor: token("elevation.surface"),
+            position: "relative",
+          }}>
+            <div 
+              id="timeline-header"
+              style={{
+                display: "flex",
+                minWidth: `${timelineWidth}px`,
+                marginLeft: 0, // Will be updated via JS to sync with horizontal scroll
+              }}
+            >
+              {periodNames.map((period, index) => {
+                return (
+                  <div
+                    key={period}
+                    style={{
+                      width: `${100 / periods.length}%`,
+                      minWidth: `${periodWidth}px`,
+                      padding: token("space.200"),
+                      textAlign: "center",
+                      fontSize: "14px",
+                      fontWeight: 500,
+                      backgroundColor: index === currentPeriodIndex ? token("elevation.surface.sunken") : token("elevation.surface"),
+                      borderRight: index < periodNames.length - 1 ? `1px solid ${token("color.border")}` : 'none',
+                    }}
+                  >
+                    {timelineView === 'months' ? period.split(' ')[0] : period}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+          
+          {/* Scrollable timeline content */}
+          <div 
+            ref={rightPanelRef}
+            className="timeline-scroll-container" 
+            style={{ 
+              flex: 1,
+              overflowX: "auto",
+              overflowY: "auto",
+              position: "relative",
+            }}
+            onScroll={handleRightScroll}
+          >
+            <div style={{ 
+              minWidth: `${timelineWidth}px`,
+              height: "100%",
+              position: "relative",
+            }}>
+                {/* Background grid */}
+                <div style={{ 
+                  position: "absolute", 
+                  top: 0, 
+                  left: 0, 
+                  right: 0, 
+                  bottom: 0,
+                  display: "flex",
+                  pointerEvents: "none",
+                  minWidth: `${timelineWidth}px`,
+                }}>
+                  {periods.map((_, index) => {
+                    return (
+                      <div
+                        key={index}
+                        style={{
+                          width: `${100 / periods.length}%`,
+                          minWidth: `${periodWidth}px`,
+                          backgroundColor: index === currentPeriodIndex ? token("elevation.surface.sunken") : token("elevation.surface"),
+                          borderRight: index < periods.length - 1 ? `1px solid ${token("color.border")}` : 'none',
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+                
+                {/* Today marker */}
+                {(() => {
+                  const todayOffset = ((today.getTime() - timelineStart.getTime()) / timelineDuration) * 100;
+                  return todayOffset >= 0 && todayOffset <= 100 ? (
+                    <div style={{
+                      position: "absolute",
+                      left: `${todayOffset}%`,
+                      top: 0,
+                      bottom: 0,
+                      width: "2px",
+                      backgroundColor: token("color.border.danger"),
+                      zIndex: 1,
+                      pointerEvents: "none",
+                    }} />
+                  ) : null;
+                })()}
+                
+                {/* Timeline bars for each work item */}
+                <div style={{ 
+                  position: "relative",
+                  minHeight: `${issues.length * 36 + 53}px`, // Added 53px for the Create row height
+                  minWidth: `${timelineWidth}px`,
+                }}>
+                  {/* Horizontal grid lines to align with list rows */}
+                  {issues.map((_, index) => (
+                    <div
+                      key={`gridline-${index}`}
+                      style={{
+                        position: "absolute",
+                        top: `${index * 36}px`,
+                        left: 0,
+                        right: 0,
+                        height: "36px",
+                        borderBottom: `1px solid ${token("color.border")}`,
+                        pointerEvents: "none",
+                      }}
+                    />
+                  ))}
+                  
+                  {/* Bottom spacer to match Create row */}
+                  <div
+                    style={{
+                      position: "absolute",
+                      top: `${issues.length * 36}px`,
+                      left: 0,
+                      right: 0,
+                      height: "53px", // Same as Create row height
+                      borderTop: `1px solid ${token("color.border")}`,
+                      backgroundColor: token("elevation.surface"),
+                      pointerEvents: "none",
+                    }}
+                  />
+                  
+                  {issues.map((issue, index) => {
+                    const timelineBar = calculateTimelineBar(issue.createdAt, issue.dueDateRaw);
+                    if (!timelineBar) return null;
+                    
+                    return (
+                      <div
+                        key={issue.id}
+                        style={{
+                          position: "absolute",
+                          top: `${index * 36 + 4}px`, // Align with list items (36px height each, 4px offset for centering)
+                          left: timelineBar.left,
+                          width: timelineBar.width,
+                          height: "28px", // Slightly smaller than row height for visual padding
+                          backgroundColor: getStatusColor(issue.status),
+                          borderRadius: "4px",
+                          cursor: "pointer",
+                          transition: "opacity 0.2s",
+                        }}
+                        onClick={() => onIssueClick?.(issue)}
+                        onMouseEnter={(e) => {
+                          e.currentTarget.style.opacity = "0.8";
+                        }}
+                        onMouseLeave={(e) => {
+                          e.currentTarget.style.opacity = "1";
+                        }}
+                        title={`${issue.key}: ${issue.title}\nStart: ${issue.startDate}\nDue: ${issue.dueDate}`}
+                      />
+                    );
+                  })}
+                </div>
+            </div>
+          </div>
+          <div style={{
+            position: "absolute",
+            bottom: token("space.200"),
+            right: token("space.200"),
+            display: "flex",
+            alignItems: "center",
+            gap: token("space.100"),
+            backgroundColor: token("elevation.surface"),
+            padding: token("space.100"),
+            borderRadius: "3px",
+            border: `1px solid ${token("color.border")}`,
+          }}>
+            {!isMenuCollapsed && (
+              <>
+                <Button 
+                  appearance="subtle" 
+                  spacing="compact"
+                  onClick={() => {
+                    const todayOffset = ((today.getTime() - timelineStart.getTime()) / timelineDuration) * 100;
+                    const timelineContainer = rightPanelRef.current;
+                    if (timelineContainer) {
+                      // Calculate scroll position based on timeline width
+                      const scrollPosition = (timelineWidth * todayOffset) / 100;
+                      // Center the view on today's date
+                      timelineContainer.scrollTo({ 
+                        left: scrollPosition - timelineContainer.clientWidth / 2, 
+                        behavior: 'smooth' 
+                      });
+                    }
+                  }}
+                >
+                  Today
+                </Button>
+                <Button 
+                  appearance={timelineView === 'weeks' ? "primary" : "subtle"}
+                  onClick={() => setTimelineView('weeks')}
+                >
+                  Weeks
+                </Button>
+                <Button 
+                  appearance={timelineView === 'months' ? "primary" : "subtle"}
+                  onClick={() => setTimelineView('months')}
+                >
+                  Months
+                </Button>
+                <Button 
+                  appearance={timelineView === 'quarters' ? "primary" : "subtle"}
+                  onClick={() => setTimelineView('quarters')}
+                >
+                  Quarters
+                </Button>
+              </>
+            )}
+            <IconButton
+              icon={isMenuCollapsed ? ChevronLeftIcon : ChevronRightIcon}
+              label={isMenuCollapsed ? "Expand" : "Collapse"}
+              appearance="subtle"
+              onClick={() => setIsMenuCollapsed(!isMenuCollapsed)}
+            />
+          </div>
+        </div>
+      </div>
+      </div>
+      <ViewSettingsPanel 
+        isOpen={isViewSettingsOpen} 
+        onClose={() => setIsViewSettingsOpen(false)} 
+      />
+    </div>
+  );
+}
+
+function BacklogView({ onIssueClick }: { onIssueClick?: (issue: Issue) => void }) {
+  const [searchValue, setSearchValue] = useState("");
+  const [expandedSprints, setExpandedSprints] = useState<Set<string>>(new Set(["sprint6", "sprint7", "backlog"]));
+  const [isViewSettingsOpen, setIsViewSettingsOpen] = useState(false);
+  
+  const [viewSettings, setViewSettings] = useState({
+    versionPanel: true,
+    epicPanel: false,
+    quickFilters: false,
+    emptySprints: true,
+    density: "default" as "default" | "compact",
+    fields: {
+      workType: true,
+      workItemKey: true,
+      version: true,
+      epic: true,
+      status: true,
+      priority: true,
+      assignee: true,
+    },
+  });
+
+  const toggleSprint = (sprintId: string) => {
+    const newExpanded = new Set(expandedSprints);
+    if (newExpanded.has(sprintId)) {
+      newExpanded.delete(sprintId);
+    } else {
+      newExpanded.add(sprintId);
+    }
+    setExpandedSprints(newExpanded);
+  };
+
+  const sprints = [
+    {
+      id: "sprint6",
+      name: "Sprint 6",
+      status: "JN.Aug-Sept",
+      issueCount: 5,
+      issues: [
+        {
+          id: "BG-1",
+          title: "Make Deer LydiaSource font a prop",
+          status: "TO DO",
+          priority: "medium",
+          storyPoints: "5",
+          assignee: "https://randomuser.me/api/portraits/women/20.jpg",
+        },
+        {
+          id: "BG-2",
+          title: "publish any new metrics",
+          status: "EXPERIMENTS",
+          priority: "medium",
+          storyPoints: "",
+          assignee: "https://randomuser.me/api/portraits/men/47.jpg",
+        },
+        {
+          id: "BG-3",
+          title: "To segment or button not don't...",
+          status: "IN PROGRESS",
+          priority: "medium",
+          storyPoints: "5",
+          assignee: "https://randomuser.me/api/portraits/women/55.jpg",
+        },
+        {
+          id: "BG-4",
+          title: "Implement persistent storage",
+          status: "DONE",
+          priority: "medium",
+          storyPoints: "",
+          assignee: "https://randomuser.me/api/portraits/men/18.jpg",
+        },
+      ],
+    },
+    {
+      id: "sprint7",
+      name: "Sprint 7",
+      status: "Get Add Area",
+      issueCount: 10,
+      issues: [],
+    },
+    {
+      id: "backlog",
+      name: "Backlog",
+      status: "14 work items",
+      issueCount: 14,
+      issues: [
+        {
+          id: "BG-5",
+          title: "Change all originSource for all Moon...",
+          status: "TO DO",
+          priority: "medium",
+          storyPoints: "",
+          assignee: "https://randomuser.me/api/portraits/women/81.jpg",
+        },
+        {
+          id: "BG-7",
+          title: "publish any new metrics",
+          status: "TO DO",
+          priority: "medium",
+          storyPoints: "",
+          assignee: "https://randomuser.me/api/portraits/men/64.jpg",
+        },
+        {
+          id: "BG-8",
+          title: "A ticket plan should be created for S...",
+          status: "TO DO",
+          priority: "medium",
+          storyPoints: "",
+          assignee: "https://randomuser.me/api/portraits/women/29.jpg",
+        },
+      ],
+    },
+  ];
+
+  const epics = [
+    { id: "no-epic", name: "No epic", color: token("color.text.subtle") },
+    { id: "gouda", name: "Gouda", color: "#8B7FF4" },
+    { id: "cheddar", name: "Cheddar", color: "#8B7FF4" },
+  ];
+
+  const getStatusAppearance = (status: string): "success" | "inprogress" | "new" | "removed" | "default" => {
+    const normalizedStatus = status.toLowerCase().replace(/\s+/g, '-');
+    
+    if (normalizedStatus === 'done') {
+      return "success"; // Green
+    } else if (normalizedStatus === 'in-progress' || normalizedStatus === 'blocked' || normalizedStatus === 'in-review' || normalizedStatus === 'experiments') {
+      return "inprogress"; // Blue
+    } else if (normalizedStatus === 'to-do' || normalizedStatus === 'todo') {
+      return "default"; // Gray
+    }
+    
+    // Default fallback
+    return "default";
+  };
+
+  return (
+    <>
+    <div style={{ 
+      display: "flex", 
+      flexDirection: "column", 
+      height: "100%", 
+      backgroundColor: token("elevation.surface"),
+      marginRight: isViewSettingsOpen ? "320px" : "0",
+      transition: "margin-right 0.2s ease"
+    }}>
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: `${token("space.200")} ${token("space.300")}`,
+          borderBottom: `1px solid ${token("color.border")}`,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.200") }}>
+          <div style={{ width: "180px" }}>
+            <Textfield
+              placeholder="Search backlog"
+              value={searchValue}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) => setSearchValue(e.target.value)}
+              isCompact
+              elemBeforeInput={
+                <div style={{ paddingLeft: token("space.100") }}>
+                  <SearchIcon label="" size="small" />
+                </div>
+              }
+              style={{ height: "30px" }}
+            />
+          </div>
+
+          <DropdownMenu
+            trigger={({ triggerRef, ...props }) => (
+              <Button
+                {...props}
+                ref={triggerRef}
+                appearance="default"
+                iconAfter={ChevronDownIcon}
+              >
+                Version
+              </Button>
+            )}
+          >
+            <DropdownItemGroup>
+              <DropdownItem>All versions</DropdownItem>
+            </DropdownItemGroup>
+          </DropdownMenu>
+
+          <DropdownMenu
+            trigger={({ triggerRef, ...props }) => (
+              <Button
+                {...props}
+                ref={triggerRef}
+                appearance="default"
+                iconAfter={ChevronDownIcon}
+              >
+                Epic
+              </Button>
+            )}
+          >
+            <DropdownItemGroup>
+              <DropdownItem>All epics</DropdownItem>
+            </DropdownItemGroup>
+          </DropdownMenu>
+
+          <DropdownMenu
+            trigger={({ triggerRef, ...props }) => (
+              <Button
+                {...props}
+                ref={triggerRef}
+                appearance="default"
+                iconAfter={ChevronDownIcon}
+              >
+                Type
+              </Button>
+            )}
+          >
+            <DropdownItemGroup>
+              <DropdownItem>All types</DropdownItem>
+            </DropdownItemGroup>
+          </DropdownMenu>
+
+          <DropdownMenu
+            trigger={({ triggerRef, ...props }) => (
+              <Button
+                {...props}
+                ref={triggerRef}
+                appearance="default"
+                iconAfter={ChevronDownIcon}
+              >
+                Label
+              </Button>
+            )}
+          >
+            <DropdownItemGroup>
+              <DropdownItem>All labels</DropdownItem>
+            </DropdownItemGroup>
+          </DropdownMenu>
+        </div>
+
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.050") }}>
+          <IconButton
+            icon={CustomizeIcon}
+            label="View settings"
+            appearance="default"
+            onClick={() => setIsViewSettingsOpen(!isViewSettingsOpen)}
+          />
+          <IconButton
+            icon={ShowMoreHorizontalIcon}
+            label="More actions"
+            appearance="default"
+          />
+        </div>
+      </div>
+
+      {isViewSettingsOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: "48px",
+            right: 0,
+            width: "320px",
+            height: "calc(100vh - 48px)",
+            backgroundColor: token("elevation.surface"),
+            borderLeft: `1px solid ${token("color.border")}`,
+            boxShadow: token("elevation.shadow.overlay"),
+            zIndex: 400,
+            display: "flex",
+            flexDirection: "column",
+            overflowY: "auto",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              padding: token("space.200"),
+              borderBottom: `1px solid ${token("color.border")}`,
+            }}
+          >
+            <div style={{ 
+              fontSize: "16px", 
+              fontWeight: 600, 
+              color: token("color.text"),
+            }}>
+              View settings
+            </div>
+            <IconButton
+              icon={CrossIcon}
+              label="Close"
+              appearance="subtle"
+              onClick={() => setIsViewSettingsOpen(false)}
+            />
+          </div>
+
+          <div style={{ padding: token("space.200") }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: token("space.150") }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Version panel</span>
+                <Toggle
+                  isChecked={viewSettings.versionPanel}
+                  onChange={() => setViewSettings({ ...viewSettings, versionPanel: !viewSettings.versionPanel })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Epic panel</span>
+                <Toggle
+                  isChecked={viewSettings.epicPanel}
+                  onChange={() => setViewSettings({ ...viewSettings, epicPanel: !viewSettings.epicPanel })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Quick filters</span>
+                <Toggle
+                  isChecked={viewSettings.quickFilters}
+                  onChange={() => setViewSettings({ ...viewSettings, quickFilters: !viewSettings.quickFilters })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Empty sprints</span>
+                <Toggle
+                  isChecked={viewSettings.emptySprints}
+                  onChange={() => setViewSettings({ ...viewSettings, emptySprints: !viewSettings.emptySprints })}
+                />
+              </div>
+            </div>
+
+            <div style={{ 
+              marginTop: token("space.300"),
+              paddingTop: token("space.200"),
+              borderTop: `1px solid ${token("color.border")}`,
+            }}>
+              <div style={{ 
+                fontSize: "12px", 
+                fontWeight: 600, 
+                marginBottom: token("space.150"),
+                color: token("color.text.subtle"),
+                textTransform: "uppercase",
+              }}>
+                Density
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: token("space.100") }}>
+                <label style={{ 
+                  display: "flex", 
+                  alignItems: "center", 
+                  gap: token("space.100"),
+                  cursor: "pointer",
+                }}>
+                  <input
+                    type="radio"
+                    checked={viewSettings.density === "default"}
+                    onChange={() => setViewSettings({ ...viewSettings, density: "default" })}
+                    style={{ cursor: "pointer" }}
+                  />
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Default</span>
+                </label>
+                <label style={{ 
+                  display: "flex", 
+                  alignItems: "center", 
+                  gap: token("space.100"),
+                  cursor: "pointer",
+                }}>
+                  <input
+                    type="radio"
+                    checked={viewSettings.density === "compact"}
+                    onChange={() => setViewSettings({ ...viewSettings, density: "compact" })}
+                    style={{ cursor: "pointer" }}
+                  />
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Compact</span>
+                </label>
+              </div>
+            </div>
+
+            <div style={{ 
+              marginTop: token("space.300"),
+              paddingTop: token("space.200"),
+              borderTop: `1px solid ${token("color.border")}`,
+            }}>
+              <div style={{ 
+                fontSize: "12px", 
+                fontWeight: 600, 
+                marginBottom: token("space.150"),
+                color: token("color.text.subtle"),
+                textTransform: "uppercase",
+              }}>
+                Fields
+              </div>
+              <div style={{ display: "flex", flexDirection: "column", gap: token("space.150") }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Work type</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.workType}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, workType: !viewSettings.fields.workType }
+                    })}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Work item key</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.workItemKey}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, workItemKey: !viewSettings.fields.workItemKey }
+                    })}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Version</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.version}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, version: !viewSettings.fields.version }
+                    })}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Epic</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.epic}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, epic: !viewSettings.fields.epic }
+                    })}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Status</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.status}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, status: !viewSettings.fields.status }
+                    })}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Priority</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.priority}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, priority: !viewSettings.fields.priority }
+                    })}
+                  />
+                </div>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>Assignee</span>
+                  <Toggle
+                    isChecked={viewSettings.fields.assignee}
+                    onChange={() => setViewSettings({ 
+                      ...viewSettings, 
+                      fields: { ...viewSettings.fields, assignee: !viewSettings.fields.assignee }
+                    })}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <div style={{ flex: 1, display: "flex", overflow: "hidden" }}>
+        {viewSettings.epicPanel && (
+          <div
+            style={{
+              width: "200px",
+              borderRight: `1px solid ${token("color.border")}`,
+              backgroundColor: token("elevation.surface"),
+              display: "flex",
+              flexDirection: "column",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: token("space.200"),
+                borderBottom: `1px solid ${token("color.border")}`,
+              }}
+            >
+              <span style={{ fontWeight: 600, fontSize: "14px" }}>Epic</span>
+              <IconButton
+                icon={CrossIcon}
+                label="Close"
+                appearance="subtle"
+                spacing="compact"
+                onClick={() => setViewSettings({ ...viewSettings, epicPanel: false })}
+              />
+            </div>
+            <div style={{ flex: 1, overflowY: "auto", padding: token("space.100") }}>
+              {epics.map((epic) => (
+                <div
+                  key={epic.id}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: token("space.100"),
+                    padding: token("space.100"),
+                    cursor: "pointer",
+                    borderRadius: "3px",
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.backgroundColor = token("color.background.neutral.subtle.hovered");
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.backgroundColor = "transparent";
+                  }}
+                >
+                  <div
+                    style={{
+                      width: "8px",
+                      height: "8px",
+                      borderRadius: "50%",
+                      backgroundColor: epic.color,
+                      flexShrink: 0,
+                    }}
+                  />
+                  <span style={{ fontSize: "14px", color: token("color.text") }}>{epic.name}</span>
+                  {epic.id !== "no-epic" && (
+                    <IconButton
+                      icon={ShowMoreHorizontalIcon}
+                      label="More"
+                      appearance="subtle"
+                      spacing="compact"
+                    />
+                  )}
+                </div>
+              ))}
+              <div style={{ padding: token("space.100") }}>
+                <Button iconBefore={AddIcon} appearance="subtle" spacing="compact">
+                  Create epic
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        <div style={{ flex: 1, overflowY: "auto", padding: token("space.300") }}>
+        {sprints.map((sprint) => (
+          <div
+            key={sprint.id}
+            style={{
+              marginBottom: token("space.200"),
+              border: `1px solid ${token("color.border")}`,
+              borderRadius: "3px",
+              backgroundColor: token("elevation.surface"),
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: `${token("space.100")} ${token("space.200")}`,
+                backgroundColor: token("color.background.neutral"),
+                cursor: "pointer",
+              }}
+              onClick={() => toggleSprint(sprint.id)}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: token("space.100") }}>
+                <IconButton
+                  icon={expandedSprints.has(sprint.id) ? ChevronDownIcon : ChevronRightIcon}
+                  label={expandedSprints.has(sprint.id) ? "Collapse" : "Expand"}
+                  appearance="subtle"
+                  spacing="compact"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleSprint(sprint.id);
+                  }}
+                />
+                <span style={{ fontWeight: 600 }}>{sprint.name}</span>
+                <span style={{ color: token("color.text.subtle") }}>({sprint.issueCount} work items)</span>
+              </div>
+              <Button appearance="subtle" iconBefore={sprint.id === "sprint6" ? undefined : AddIcon} spacing="compact">
+                {sprint.id === "sprint6" ? "Complete sprint" : "Create"}
+              </Button>
+            </div>
+
+            {expandedSprints.has(sprint.id) && (
+              <div>
+                {sprint.issues.length > 0 ? (
+                  sprint.issues.map((issue, index) => (
+                    <div
+                      key={issue.id}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: token("space.200"),
+                        padding: `${token("space.100")} ${token("space.200")}`,
+                        borderTop: index === 0 ? "none" : `1px solid ${token("color.border")}`,
+                        cursor: "pointer",
+                      }}
+                      onClick={() => onIssueClick?.({ id: issue.id, key: issue.id, title: issue.title, status: issue.status })}
+                    >
+                      <Checkbox isChecked={false} />
+                      <span style={{ color: token("color.text.subtle"), minWidth: "60px" }}>{issue.id}</span>
+                      <span style={{ flex: 1 }}>{issue.title}</span>
+                      {viewSettings.fields.status && (
+                        <Lozenge appearance={getStatusAppearance(issue.status)}>{issue.status}</Lozenge>
+                      )}
+                      {issue.storyPoints && (
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            width: "24px",
+                            height: "24px",
+                            backgroundColor: token("color.background.neutral"),
+                            borderRadius: "3px",
+                            cursor: "pointer",
+                          }}
+                          title={`${issue.storyPoints} story points`}
+                        >
+                          <div style={{ width: "8px", height: "2px", backgroundColor: token("color.text"), borderRadius: "1px" }} />
+                        </div>
+                      )}
+                      {viewSettings.fields.priority && (
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            width: "24px",
+                            height: "24px",
+                            backgroundColor: token("color.background.neutral"),
+                            borderRadius: "3px",
+                            cursor: "pointer",
+                          }}
+                          title="Medium priority"
+                        >
+                          <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                            <div style={{ width: "12px", height: "2px", backgroundColor: token("color.icon.warning"), borderRadius: "1px" }} />
+                            <div style={{ width: "12px", height: "2px", backgroundColor: token("color.icon.warning"), borderRadius: "1px" }} />
+                          </div>
+                        </div>
+                      )}
+                      {viewSettings.fields.assignee && (
+                        <Avatar size="xsmall" src={issue.assignee} />
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <div
+                    style={{
+                      padding: token("space.300"),
+                      textAlign: "center",
+                      color: token("color.text.subtle"),
+                    }}
+                  >
+                    Plan a sprint by dragging the sprint footer down below some work items, or by dragging work items here.
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        ))}
+        </div>
+      </div>
+    </div>
+
+    {isViewSettingsOpen && (
+      <div
+        style={{
+          position: "fixed",
+          top: "48px",
+          right: 0,
+          width: "320px",
+          height: "calc(100vh - 48px)",
+          backgroundColor: token("elevation.surface"),
+          borderLeft: `1px solid ${token("color.border")}`,
+          boxShadow: token("elevation.shadow.overlay"),
+          zIndex: 400,
+          display: "flex",
+          flexDirection: "column",
+          overflowY: "auto",
+        }}
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: token("space.200"),
+            borderBottom: `1px solid ${token("color.border")}`,
+          }}
+        >
+          <div style={{ 
+            fontSize: "16px", 
+            fontWeight: 600, 
+            color: token("color.text"),
+          }}>
+            View settings
+          </div>
+          <IconButton
+            icon={CrossIcon}
+            label="Close"
+            appearance="subtle"
+            onClick={() => setIsViewSettingsOpen(false)}
+          />
+        </div>
+
+        <div style={{ padding: token("space.200") }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: token("space.150") }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "14px", color: token("color.text") }}>Version panel</span>
+              <Toggle
+                isChecked={viewSettings.versionPanel}
+                onChange={() => setViewSettings({ ...viewSettings, versionPanel: !viewSettings.versionPanel })}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "14px", color: token("color.text") }}>Epic panel</span>
+              <Toggle
+                isChecked={viewSettings.epicPanel}
+                onChange={() => setViewSettings({ ...viewSettings, epicPanel: !viewSettings.epicPanel })}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "14px", color: token("color.text") }}>Quick filters</span>
+              <Toggle
+                isChecked={viewSettings.quickFilters}
+                onChange={() => setViewSettings({ ...viewSettings, quickFilters: !viewSettings.quickFilters })}
+              />
+            </div>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <span style={{ fontSize: "14px", color: token("color.text") }}>Empty sprints</span>
+              <Toggle
+                isChecked={viewSettings.emptySprints}
+                onChange={() => setViewSettings({ ...viewSettings, emptySprints: !viewSettings.emptySprints })}
+              />
+            </div>
+          </div>
+
+          <div style={{ 
+            marginTop: token("space.300"),
+            paddingTop: token("space.200"),
+            borderTop: `1px solid ${token("color.border")}`,
+          }}>
+            <div style={{ 
+              fontSize: "12px", 
+              fontWeight: 600, 
+              marginBottom: token("space.150"),
+              color: token("color.text.subtle"),
+              textTransform: "uppercase",
+            }}>
+              Density
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: token("space.100") }}>
+              <label style={{ 
+                display: "flex", 
+                alignItems: "center", 
+                gap: token("space.100"),
+                cursor: "pointer",
+              }}>
+                <input
+                  type="radio"
+                  checked={viewSettings.density === "default"}
+                  onChange={() => setViewSettings({ ...viewSettings, density: "default" })}
+                  style={{ cursor: "pointer" }}
+                />
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Default</span>
+              </label>
+              <label style={{ 
+                display: "flex", 
+                alignItems: "center", 
+                gap: token("space.100"),
+                cursor: "pointer",
+              }}>
+                <input
+                  type="radio"
+                  checked={viewSettings.density === "compact"}
+                  onChange={() => setViewSettings({ ...viewSettings, density: "compact" })}
+                  style={{ cursor: "pointer" }}
+                />
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Compact</span>
+              </label>
+            </div>
+          </div>
+
+          <div style={{ 
+            marginTop: token("space.300"),
+            paddingTop: token("space.200"),
+            borderTop: `1px solid ${token("color.border")}`,
+          }}>
+            <div style={{ 
+              fontSize: "12px", 
+              fontWeight: 600, 
+              marginBottom: token("space.150"),
+              color: token("color.text.subtle"),
+              textTransform: "uppercase",
+            }}>
+              Fields
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", gap: token("space.150") }}>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Work type</span>
+                <Toggle
+                  isChecked={viewSettings.fields.workType}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, workType: !viewSettings.fields.workType }
+                  })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Work item key</span>
+                <Toggle
+                  isChecked={viewSettings.fields.workItemKey}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, workItemKey: !viewSettings.fields.workItemKey }
+                  })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Version</span>
+                <Toggle
+                  isChecked={viewSettings.fields.version}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, version: !viewSettings.fields.version }
+                  })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Epic</span>
+                <Toggle
+                  isChecked={viewSettings.fields.epic}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, epic: !viewSettings.fields.epic }
+                  })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Status</span>
+                <Toggle
+                  isChecked={viewSettings.fields.status}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, status: !viewSettings.fields.status }
+                  })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Priority</span>
+                <Toggle
+                  isChecked={viewSettings.fields.priority}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, priority: !viewSettings.fields.priority }
+                  })}
+                />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <span style={{ fontSize: "14px", color: token("color.text") }}>Assignee</span>
+                <Toggle
+                  isChecked={viewSettings.fields.assignee}
+                  onChange={() => setViewSettings({ 
+                    ...viewSettings, 
+                    fields: { ...viewSettings.fields, assignee: !viewSettings.fields.assignee }
+                  })}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
+  );
+}
+
+function IssueSidePanel({ 
+  issue, 
+  onClose, 
+  isSidebarCollapsed, 
+  panelWidth, 
+  setPanelWidth, 
+  isFullscreen, 
+  setIsFullscreen 
+}: { 
+  issue: Issue | null; 
+  onClose: () => void; 
+  isSidebarCollapsed: boolean;
+  panelWidth: number;
+  setPanelWidth: (width: number) => void;
+  isFullscreen: boolean;
+  setIsFullscreen: (fullscreen: boolean) => void;
+}) {
+  const [isResizing, setIsResizing] = useState(false);
+  const [activeActivityTab, setActiveActivityTab] = useState(0);
+  const [currentStatus, setCurrentStatus] = useState(issue?.status || "To Do");
+  
+  // Update status when issue changes
+  useEffect(() => {
+    if (issue) {
+      setCurrentStatus(issue.status);
+    }
+  }, [issue]);
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsResizing(true);
+  };
+
+  const handleMouseMove = (e: MouseEvent) => {
+    if (!isResizing) return;
+    const newWidth = window.innerWidth - e.clientX;
+    if (newWidth >= 420 && newWidth <= 1200) {
+      setPanelWidth(newWidth);
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsResizing(false);
+  };
+
+  useEffect(() => {
+    if (isResizing) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      return () => {
+        document.removeEventListener('mousemove', handleMouseMove);
+        document.removeEventListener('mouseup', handleMouseUp);
+      };
+    }
+  }, [isResizing]);
+
+  if (!issue) return null;
+  
+  // Available status transitions
+  const availableStatuses = ["To Do", "In Progress", "In Review", "Done", "Blocked"];
+  
+  const handleStatusChange = (newStatus: string) => {
+    setCurrentStatus(newStatus);
+    // Here you would typically also update the backend/database
+    console.log(`Status changed from ${currentStatus} to ${newStatus}`);
+  };
+
+  // Helper function to get status button style based on status
+  const getStatusButtonStyle = (status: string) => {
+    const normalizedStatus = status.toLowerCase().replace(/\s+/g, '-');
+    
+    if (normalizedStatus === 'done') {
+      return {
+        backgroundColor: token("color.background.success.bold"),
+        color: token("color.text.inverse"),
+        border: "none",
+      };
+    } else if (normalizedStatus === 'in-progress' || normalizedStatus === 'in-review') {
+      return {
+        backgroundColor: token("color.background.information.bold"),
+        color: token("color.text.inverse"),
+        border: "none",
+      };
+    } else if (normalizedStatus === 'blocked') {
+      return {
+        backgroundColor: token("color.background.danger.bold"),
+        color: token("color.text.inverse"),
+        border: "none",
+      };
+    } else if (normalizedStatus === 'to-do' || normalizedStatus === 'todo') {
+      return {
+        backgroundColor: token("color.background.neutral"),
+        color: token("color.text"),
+        border: `1px solid ${token("color.border")}`,
+      };
+    }
+    
+    // Default fallback
+    return {
+      backgroundColor: token("color.background.neutral"),
+      color: token("color.text"),
+      border: `1px solid ${token("color.border")}`,
+    };
+  };
+
+  const issueHeader = (
+    <div style={{ display: "flex", alignItems: "center", gap: token("space.100") }}>
+      <CheckboxCheckedIcon label="" size="small" color={token("color.icon.information")} />
+      <span style={{ 
+        color: token("color.text"),
+        fontSize: "14px",
+        fontWeight: 600,
+      }}>
+        {issue.key}
+      </span>
+    </div>
+  );
+
+  const issueActions = (
+    <div style={{ display: "flex", alignItems: "center", gap: token("space.050") }}>
+      <IconButton
+        icon={LinkExternalIcon}
+        label="Open in new window"
+        appearance="subtle"
+        onClick={() => {}}
+      />
+      <IconButton
+        icon={isFullscreen ? ShrinkDiagonalIcon : GrowDiagonalIcon}
+        label={isFullscreen ? "Shrink to panel" : "Expand"}
+        appearance="subtle"
+        testId="issue-panel-expand-button"
+        onClick={() => setIsFullscreen(!isFullscreen)}
+      />
+      <IconButton
+        icon={CrossIcon}
+        label="Close"
+        appearance="subtle"
+        testId="issue-panel-close-button"
+        onClick={onClose}
+      />
+    </div>
+  );
+
+  const titleInput = (
+    <div style={{ marginBottom: token("space.200") }}>
+      <input
+        key={issue.id}
+        type="text"
+        defaultValue={issue.title}
+        style={{
+          width: "100%",
+          border: "none",
+          fontSize: "24px",
+          fontWeight: 600,
+          color: token("color.text"),
+          backgroundColor: "transparent",
+          padding: `${token("space.100")} 0`,
+          outline: "none",
+        }}
+      />
+    </div>
+  );
+
+  const descriptionSection = (
+    <div>
+      <div style={{ 
+        fontSize: "12px",
+        fontWeight: 600,
+        color: token("color.text.subtle"),
+        marginBottom: token("space.100"),
+        textTransform: "uppercase",
+      }}>
+        Description
+      </div>
+      <div 
+        style={{
+          fontSize: "14px",
+          color: token("color.text"),
+          lineHeight: "20px",
+        }}
+      >
+        {issue.description || "Add a description..."}
+      </div>
+    </div>
+  );
+
+  const commentsTabContent = (
+    <div>
+      <div style={{ marginTop: token("space.300") }}>
+        <Textfield
+          placeholder="Add a comment..."
+          elemAfterInput={
+            <div style={{ display: "flex", gap: token("space.050"), padding: token("space.050") }}>
+              <IconButton
+                icon={AddIcon}
+                label="Attach"
+                appearance="subtle"
+                spacing="compact"
+              />
+            </div>
+          }
+        />
+      </div>
+
+      <div style={{ marginTop: token("space.300"), display: "flex", flexDirection: "column", gap: token("space.300") }}>
+        {issue.comments && issue.comments.length > 0 ? (
+          issue.comments.map((comment, index) => (
+            <div key={index} style={{ display: "flex", gap: token("space.150") }}>
+              <Avatar size="small" name={comment.author} />
+              <div style={{ flex: 1 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: token("space.100"), marginBottom: token("space.050") }}>
+                  <span style={{ fontSize: "14px", fontWeight: 600, color: token("color.text") }}>{comment.author}</span>
+                  <span style={{ fontSize: "12px", color: token("color.text.subtle") }}>{comment.time}</span>
+                </div>
+                <div style={{ fontSize: "14px", color: token("color.text"), lineHeight: "20px" }}>
+                  {comment.text}
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div style={{ fontSize: "14px", color: token("color.text.subtle"), fontStyle: "italic" }}>
+            No comments yet. Be the first to comment!
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const historyTabContent = (
+    <div style={{ marginTop: token("space.300") }}>
+      <div style={{ fontSize: "14px", color: token("color.text.subtle"), fontStyle: "italic" }}>
+        No history available
+      </div>
+    </div>
+  );
+
+  const workLogTabContent = (
+    <div style={{ marginTop: token("space.300") }}>
+      <div style={{ fontSize: "14px", color: token("color.text.subtle"), fontStyle: "italic" }}>
+        No work logged yet
+      </div>
+    </div>
+  );
+
+  const propertiesSection = (
+    <div style={{ display: "flex", flexDirection: "column", gap: token("space.300") }}>
+      <div>
+        <DropdownMenu
+          trigger={({ triggerRef, ...props }) => (
+            <div 
+              {...props}
+              ref={triggerRef}
+              style={{
+                display: "inline-block",
+                ...getStatusButtonStyle(currentStatus),
+                textTransform: "uppercase",
+                fontSize: "11px",
+                fontWeight: 700,
+                padding: `${token("space.050")} ${token("space.150")}`,
+                height: "auto",
+                minHeight: "20px",
+                borderRadius: token("border.radius"),
+                cursor: "pointer",
+              }}>
+              {currentStatus}
+            </div>
+          )}
+        >
+          <DropdownItemGroup>
+            {availableStatuses.map((status) => (
+              <DropdownItem
+                key={status}
+                onClick={() => handleStatusChange(status)}
+              >
+                <div style={{
+                  display: "inline-block",
+                  ...getStatusButtonStyle(status),
+                  textTransform: "uppercase",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  padding: `${token("space.050")} ${token("space.150")}`,
+                  height: "auto",
+                  minHeight: "20px",
+                  borderRadius: token("border.radius"),
+                  width: "100%",
+                }}>
+                  {status}
+                </div>
+              </DropdownItem>
+            ))}
+          </DropdownItemGroup>
+        </DropdownMenu>
+      </div>
+
+      <div style={{ display: "flex", alignItems: "center", gap: token("space.200") }}>
+        <span style={{ 
+          fontSize: "12px",
+          fontWeight: 600,
+          color: token("color.text.subtle"),
+          textTransform: "uppercase",
+          minWidth: "80px",
+        }}>
+          Assignee
+        </span>
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.100") }}>
+          <Avatar size="small" name={issue.assignee || "Unassigned"} />
+          <span style={{ fontSize: "14px", color: token("color.text") }}>{issue.assignee || "Unassigned"}</span>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", alignItems: "center", gap: token("space.200") }}>
+        <span style={{ 
+          fontSize: "12px",
+          fontWeight: 600,
+          color: token("color.text.subtle"),
+          textTransform: "uppercase",
+          minWidth: "80px",
+        }}>
+          Due Date
+        </span>
+        <span style={{ fontSize: "14px", color: token("color.text") }}>{issue.dueDate || "No due date"}</span>
+      </div>
+    </div>
+  );
+
+  const sidePanelContent = (
+    <div style={{ 
+      flex: 1, 
+      overflow: "auto",
+      padding: token("space.300"),
+    }}>
+      {titleInput}
+      <div style={{ marginBottom: token("space.300") }}>
+        <DropdownMenu
+          trigger={({ triggerRef, ...props }) => (
+            <div 
+              {...props}
+              ref={triggerRef}
+              style={{
+                display: "inline-block",
+                ...getStatusButtonStyle(currentStatus),
+                textTransform: "uppercase",
+                fontSize: "11px",
+                fontWeight: 700,
+                padding: `${token("space.050")} ${token("space.150")}`,
+                height: "auto",
+                minHeight: "20px",
+                borderRadius: token("border.radius"),
+                cursor: "pointer",
+              }}>
+              {currentStatus}
+            </div>
+          )}
+        >
+          <DropdownItemGroup>
+            {availableStatuses.map((status) => (
+              <DropdownItem
+                key={status}
+                onClick={() => handleStatusChange(status)}
+              >
+                <div style={{
+                  display: "inline-block",
+                  ...getStatusButtonStyle(status),
+                  textTransform: "uppercase",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  padding: `${token("space.050")} ${token("space.150")}`,
+                  height: "auto",
+                  minHeight: "20px",
+                  borderRadius: token("border.radius"),
+                  width: "100%",
+                }}>
+                  {status}
+                </div>
+              </DropdownItem>
+            ))}
+          </DropdownItemGroup>
+        </DropdownMenu>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: token("space.300") }}>
+        {descriptionSection}
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.200") }}>
+          <span style={{ 
+            fontSize: "12px",
+            fontWeight: 600,
+            color: token("color.text.subtle"),
+            textTransform: "uppercase",
+            minWidth: "80px",
+          }}>
+            Assignee
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: token("space.100") }}>
+            <Avatar size="small" name={issue.assignee || "Unassigned"} />
+            <span style={{ fontSize: "14px", color: token("color.text") }}>{issue.assignee || "Unassigned"}</span>
+          </div>
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: token("space.200") }}>
+          <span style={{ 
+            fontSize: "12px",
+            fontWeight: 600,
+            color: token("color.text.subtle"),
+            textTransform: "uppercase",
+            minWidth: "80px",
+          }}>
+            Due Date
+          </span>
+          <span style={{ fontSize: "14px", color: token("color.text") }}>{issue.dueDate || "No due date"}</span>
+        </div>
+        <div>
+          <div style={{ 
+            fontSize: "12px",
+            fontWeight: 600,
+            color: token("color.text.subtle"),
+            marginBottom: token("space.200"),
+            textTransform: "uppercase",
+          }}>
+            Activity
+          </div>
+          <Tabs id="activity-tabs">
+            <TabList>
+              <Tab>Comments</Tab>
+              <Tab>History</Tab>
+              <Tab>Work log</Tab>
+            </TabList>
+          </Tabs>
+          {commentsTabContent}
+        </div>
+      </div>
+    </div>
+  );
+
+  const getActivityTabContent = () => {
+    switch (activeActivityTab) {
+      case 0:
+        return commentsTabContent;
+      case 1:
+        return historyTabContent;
+      case 2:
+        return workLogTabContent;
+      default:
+        return commentsTabContent;
+    }
+  };
+
+  const modalContent = (
+    <div style={{ 
+      display: "flex",
+      gap: token("space.400"),
+      height: "100%",
+      overflow: "hidden",
+    }}>
+      <div style={{ 
+        flex: 2,
+        overflow: "auto",
+        display: "flex",
+        flexDirection: "column",
+        gap: token("space.300"),
+      }}>
+        {titleInput}
+        {descriptionSection}
+        <div>
+          <Tabs 
+            id="modal-activity-tabs" 
+            onChange={(index) => setActiveActivityTab(index)}
+            selected={activeActivityTab}
+          >
+            <TabList>
+              <Tab>Comments</Tab>
+              <Tab>History</Tab>
+              <Tab>Work log</Tab>
+            </TabList>
+          </Tabs>
+          {getActivityTabContent()}
+        </div>
+      </div>
+      <div style={{ 
+        flex: 1,
+        overflow: "auto",
+        borderLeft: `1px solid ${token("color.border")}`,
+        paddingLeft: token("space.400"),
+      }}>
+        {propertiesSection}
+      </div>
+    </div>
+  );
+
+  // Custom modal overlay when in fullscreen mode
+  const customModalOverlay = isFullscreen && (
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        backgroundColor: "rgba(9, 30, 66, 0.54)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: 510,
+        padding: token("space.400"),
+      }}
+      onClick={(e) => {
+        // Close when clicking the backdrop
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div
+        style={{
+          backgroundColor: token("elevation.surface"),
+          borderRadius: token("border.radius.200"),
+          boxShadow: token("elevation.shadow.overlay"),
+          width: "90%",
+          maxWidth: "1200px",
+          height: "80vh",
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+        }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {/* Modal Header */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: `${token("space.300")} ${token("space.400")}`,
+            borderBottom: `1px solid ${token("color.border")}`,
+            flexShrink: 0,
+          }}
+        >
+          {issueHeader}
+          {issueActions}
+        </div>
+        {/* Modal Body */}
+        <div
+          style={{
+            flex: 1,
+            overflow: "auto",
+            padding: token("space.400"),
+          }}
+        >
+          {modalContent}
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      {customModalOverlay}
+      {!isFullscreen && (
+        <div
+          style={{
+            position: "fixed",
+            top: "48px",
+            right: 0,
+            width: `${panelWidth}px`,
+            minWidth: "420px",
+            height: "calc(100vh - 48px)",
+            backgroundColor: token("elevation.surface"),
+            borderLeft: `1px solid ${token("color.border")}`,
+            zIndex: 500,
+            display: "flex",
+            flexDirection: "column",
+          }}
+        >
+          <div
+            onMouseDown={handleMouseDown}
+            style={{
+              position: "absolute",
+              left: 0,
+              top: 0,
+              width: "4px",
+              height: "100%",
+              cursor: "ew-resize",
+              backgroundColor: "transparent",
+              zIndex: 1,
+            }}
+          />
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              height: "65px",
+              paddingLeft: token("space.300"),
+              paddingRight: token("space.300"),
+              borderBottom: `1px solid ${token("color.border")}`,
+            }}
+          >
+            {issueHeader}
+            {issueActions}
+          </div>
+          {sidePanelContent}
+        </div>
+      )}
+    </>
+  );
+}
+
+interface ProjectBeyondGravityProps {
+  spaceId?: string;
+}
+
+export default function ProjectBeyondGravity({ spaceId = "marketing" }: ProjectBeyondGravityProps) {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [isChatVisible, setIsChatVisible] = useState(true);
+  const [selectedTab, setSelectedTab] = useState("");
+  const [selectedIssue, setSelectedIssue] = useState<Issue | null>(null);
+  const [panelWidth, setPanelWidth] = useState(420);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isCreateFieldDrawerOpen, setIsCreateFieldDrawerOpen] = useState(false);
+  const [formulaColumns, setFormulaColumns] = useState<FormulaColumn[]>([]);
+  const [selectedSpaceId, setSelectedSpaceId] = useState<string>(spaceId); // Use prop as default
+  const [activeFilters, setActiveFilters] = useState<FilterState>({});
+  
+  // Update selectedSpaceId when prop changes and reset selectedTab
+  useEffect(() => {
+    setSelectedSpaceId(spaceId);
+    setSelectedTab(""); // Reset selected tab to trigger default view selection
+  }, [spaceId]);
+  
+  // Fetch real data from API
+  const { workItems: allWorkItems, spaces, views: allViews, isLoading, refetch } = useJiraData();
+  
+  // Filter work items by selected space
+  const workItems = useMemo(() => {
+    const space = spaces.find(s => s.id === selectedSpaceId);
+    return space?.workItems || [];
+  }, [selectedSpaceId, spaces, allWorkItems]);
+  
+  // Filter views by selected space and sort by order
+  const spaceViews = useMemo(() => {
+    return allViews
+      .filter(view => view.spaceId === selectedSpaceId)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  }, [selectedSpaceId, allViews]);
+  
+  // Get current space details
+  const currentSpace = useMemo(() => {
+    return spaces.find(s => s.id === selectedSpaceId);
+  }, [selectedSpaceId, spaces]);
+  
+  // Set default selected tab to last viewed or first view
+  useEffect(() => {
+    if (spaceViews.length > 0 && !selectedTab) {
+      // Try to load last viewed tab from localStorage
+      const lastViewedKey = `lastViewedTab-${selectedSpaceId}`;
+      const lastViewedTab = localStorage.getItem(lastViewedKey);
+      
+      if (lastViewedTab && spaceViews.find(v => v.id === lastViewedTab)) {
+        setSelectedTab(lastViewedTab);
+      } else {
+        // Default to first view
+        setSelectedTab(spaceViews[0].id);
+      }
+    }
+  }, [spaceViews, selectedTab, selectedSpaceId]);
+  
+  // Save last viewed tab to localStorage whenever it changes
+  useEffect(() => {
+    if (selectedTab && selectedSpaceId) {
+      const lastViewedKey = `lastViewedTab-${selectedSpaceId}`;
+      localStorage.setItem(lastViewedKey, selectedTab);
+    }
+  }, [selectedTab, selectedSpaceId]);
+
+  useEffect(() => {
+    resolveFeatureFlags();
+  }, []);
+
+  const toggleSidebar = useCallback(() => {
+    setIsCollapsed(!isCollapsed);
+  }, [isCollapsed]);
+
+  const toggleChat = useCallback(() => {
+    setIsChatVisible(!isChatVisible);
+  }, [isChatVisible]);
+
+  const closeChat = useCallback(() => {
+    setIsChatVisible(false);
+  }, []);
+
+  const handleIssueClick = useCallback((issue: Issue) => {
+    setSelectedIssue(issue);
+  }, []);
+
+  const closeSidePanel = useCallback(() => {
+    setSelectedIssue(null);
+  }, []);
+
+  const handleCreateFormulaColumn = useCallback((name: string, formula: string) => {
+    setFormulaColumns(prev => [...prev, { name, formula }]);
+    setIsCreateFieldDrawerOpen(false);
+  }, []);
+
+  const handleViewOrderChange = useCallback(async (viewOrders: { id: string; order: number }[]) => {
+    try {
+      const response = await fetch(`/api/spaces/${selectedSpaceId}/views/order`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ viewOrders }),
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to update view order');
+      }
+      
+      // Refetch views to get the updated order
+      refetch();
+    } catch (error) {
+      console.error('Error updating view order:', error);
+    }
+  }, [selectedSpaceId, refetch]);
+
+  return (
+    <AppProvider
+      defaultTheme={{
+        typography: "typography-refreshed",
+        shape: "shape",
+      }}
+    >
+      <ThemeWrapper>
+        <PageLayoutRoot>
+          <TopNavigation
+            toggleSidebar={toggleSidebar}
+            isCollapsed={isCollapsed}
+            toggleChat={toggleChat}
+          />
+          {!isCollapsed ? <SideNavigation /> : null}
+          <Main>
+            <div
+              style={{
+                width: (selectedIssue && !isFullscreen) || isCreateFieldDrawerOpen ? `calc(100% - ${isCreateFieldDrawerOpen ? 440 : panelWidth}px)` : "100%",
+                transition: "width 0.2s ease",
+              }}
+            >
+              <ProjectHeader
+                spaceName={currentSpace?.name || "Workspace"}
+                spaceAvatar={generateSpaceAvatar(selectedSpaceId)}
+                selectedTab={selectedTab}
+                onTabChange={setSelectedTab}
+                views={spaceViews}
+                breadcrumbs={[
+                  { text: "Spaces" }
+                ]}
+                spaceId={selectedSpaceId}
+                onViewOrderChange={handleViewOrderChange}
+              />
+
+              <div
+                style={{
+                  width: "100%",
+                  height: "calc(100vh - 200px)",
+                  overflowX: "auto",
+                  overflowY: "hidden",
+                  backgroundColor: token("elevation.surface"),
+                }}
+              >
+              {/* Render view based on selected view type */}
+              {(() => {
+                const selectedView = spaceViews.find(v => v.id === selectedTab);
+                if (!selectedView) return null;
+                
+                switch (selectedView.type) {
+                  case "board":
+                    return (
+                      <BoardView 
+                        onIssueClick={handleIssueClick} 
+                        workItems={workItems} 
+                        onDataUpdate={refetch}
+                        filters={activeFilters}
+                        onFiltersChange={setActiveFilters}
+                      />
+                    );
+                  case "list":
+                    return (
+                      <ListView 
+                        onIssueClick={handleIssueClick} 
+                        onCreateFieldClick={() => setIsCreateFieldDrawerOpen(true)}
+                        formulaColumns={formulaColumns}
+                        workItems={workItems}
+                        filters={activeFilters}
+                        onFiltersChange={setActiveFilters}
+                      />
+                    );
+                  case "calendar":
+                    return (
+                      <CalendarView 
+                        onIssueClick={handleIssueClick} 
+                        workItems={workItems}
+                        filters={activeFilters}
+                        onFiltersChange={setActiveFilters}
+                      />
+                    );
+                  case "timeline":
+                    return (
+                      <TimelineView 
+                        onIssueClick={handleIssueClick} 
+                        workItems={workItems}
+                        filters={activeFilters}
+                        onFiltersChange={setActiveFilters}
+                      />
+                    );
+                  default:
+                    return (
+                      <div style={{ padding: token("space.500") }}>
+                        <p style={{ color: token("color.text") }}>{selectedView.name} view - {selectedView.type}</p>
+                      </div>
+                    );
+                }
+              })()}
+            </div>
+            </div>
+          </Main>
+        </PageLayoutRoot>
+        <IssueSidePanel 
+          issue={selectedIssue} 
+          onClose={closeSidePanel} 
+          isSidebarCollapsed={isCollapsed}
+          panelWidth={panelWidth}
+          setPanelWidth={setPanelWidth}
+          isFullscreen={isFullscreen}
+          setIsFullscreen={setIsFullscreen}
+        />
+        <CreateFieldDrawer 
+          isOpen={isCreateFieldDrawerOpen} 
+          onClose={() => setIsCreateFieldDrawerOpen(false)} 
+          onCreateColumn={handleCreateFormulaColumn}
+        />
+      </ThemeWrapper>
+    </AppProvider>
+  );
+}
